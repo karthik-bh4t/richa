@@ -1,0 +1,136 @@
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+
+// Component Imports
+import LoadingScreen from './components/LoadingScreen';
+import CustomCursor from './components/CustomCursor';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import ExploreHub from './components/ExploreHub'; // Section 2 Navigation Cards
+import FeaturedWorkshopSection from './components/FeaturedWorkshopSection'; // Section 3 Standout Conversion Card
+import Portfolio from './components/Portfolio'; // Reused as My Work page
+import Workshops from './components/Workshops';
+import Tutorials from './components/Tutorials';
+import Shop from './components/Shop'; // Buy Artwork page
+import Commission from './components/Commission'; // Custom Paintings page
+import About from './components/About';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import PageTransition from './components/PageTransition';
+import { CosmicSpectrum } from './components/ui/cosmos-spectrum';
+
+// Static Configuration
+import { config as settingsData } from './data/config.js';
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+  const [currentView, setCurrentView] = useState('home');
+  const [nextView, setNextView] = useState(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  // Transition handler
+  const handleNavigate = (view) => {
+    if (view === currentView || isTransitioning) return;
+    setNextView(view);
+    setIsTransitioning(true);
+  };
+
+  const renderActiveView = () => {
+    switch (currentView) {
+      case 'home':
+        return (
+          <>
+            <Hero />
+            {/* Navigation hub cards */}
+            <ExploreHub onNavigate={handleNavigate} />
+            {/* Standout upcoming workshop booking card */}
+            <FeaturedWorkshopSection settings={settingsData} />
+            {/* Contact Details */}
+            <Contact settings={settingsData} />
+          </>
+        );
+      case 'my-work':
+        return <Portfolio settings={settingsData} />;
+      case 'shop':
+        return <Shop settings={settingsData} />;
+      case 'custom-paintings':
+        return <Commission settings={settingsData} />;
+      case 'workshops':
+        return <Workshops settings={settingsData} />;
+      case 'tutorials':
+        return <Tutorials settings={settingsData} />;
+      case 'about':
+        return <About />;
+      case 'contact':
+        return <Contact settings={settingsData} />;
+      default:
+        return (
+          <>
+            <Hero />
+            <ExploreHub onNavigate={handleNavigate} />
+            <FeaturedWorkshopSection settings={settingsData} />
+            <Contact settings={settingsData} />
+          </>
+        );
+    }
+  };
+
+  return (
+    <>
+      {/* Premium Cursor Trails */}
+      <CustomCursor />
+
+      {/* Screen Loader */}
+      <AnimatePresence mode="wait">
+        {loading && (
+          <LoadingScreen key="loader" onComplete={() => setLoading(false)} />
+        )}
+      </AnimatePresence>
+
+      {/* Main Container */}
+      {!loading && (
+        <div className="app-container">
+          {/* Header & Mobile Bottom Nav bar */}
+          <Navbar
+            settings={settingsData}
+            currentView={currentView}
+            onNavigate={handleNavigate}
+          />
+
+          {/* Staggered Slide Page Transition Interceptor */}
+          <PageTransition
+            trigger={isTransitioning}
+            nextView={nextView}
+            onCoverComplete={() => {
+              setCurrentView(nextView);
+            }}
+            onRevealComplete={() => {
+              setIsTransitioning(false);
+              setNextView(null);
+            }}
+          />
+
+          {/* Active Editorial Page Content */}
+          <main style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column' }}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentView}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                style={{ width: '100%', flexGrow: 1 }}
+              >
+                {renderActiveView()}
+                <CosmicSpectrum color="original" blur />
+              </motion.div>
+            </AnimatePresence>
+          </main>
+
+          {/* Global Footer consistently present at bottom of scrolls */}
+          <Footer settings={settingsData} />
+        </div>
+      )}
+    </>
+  );
+}

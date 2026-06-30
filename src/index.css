@@ -1,0 +1,429 @@
+/* Richa's Art Club - Immersive Art Gallery Design System (Vanilla CSS) */
+
+:root {
+  /* Rich Paint Pigments Palette - Tate/MoMA Inspired */
+  --color-white: #FCFAF6;                /* Pure Gesso white */
+  --color-black: #0C0C0C;                /* Lamp Black pigment */
+  --color-ultramarine: #0F2C59;          /* Deep Ultramarine */
+  --color-crimson: #8C1C20;              /* Rich Crimson Alizarin */
+  --color-emerald: #0D5C3A;              /* Viridian / Sap Emerald */
+  --color-gold: #C5A059;                 /* Metallic Gold leaf Ochre */
+  --color-gold-dark: #A47E3B;            /* Shaded burnished gold */
+  --color-magenta: #C2185B;              /* Quinacridone Magenta */
+  --color-teal: #00796B;                 /* Deep Teal */
+  --color-orange: #E64A19;               /* Cadmium Orange */
+  --color-terracotta: #C85A32;           /* Terracotta pigment */
+  --color-purple: #4A148C;               /* Cobalt Purple */
+  --color-turquoise: #00ACC1;            /* Bright Turquoise */
+  --color-indigo: #1A237E;               /* Deep Indigo */
+  
+  --bg-canvas: #FCFAF6;
+  --bg-beige: #F4F1EA;                   /* Unprimed Canvas Linen */
+  --border-color: rgba(12, 12, 12, 0.08);
+  --border-color-dark: rgba(12, 12, 12, 0.2);
+  --text-muted: #5C554F;                 /* Carbon ink wash text */
+
+  /* Museum Lighting and Shadow depths */
+  --shadow-flat: 0 2px 8px rgba(12, 12, 12, 0.04);
+  --shadow-canvas: 0 15px 45px -12px rgba(12, 12, 12, 0.12);
+  --shadow-premium: 0 35px 80px -20px rgba(12, 12, 12, 0.18);
+  --shadow-inset: inset 0 2px 8px rgba(0, 0, 0, 0.03);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Transitions */
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-quick: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  scroll-behavior: smooth;
+}
+
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-white);
+}
+::-webkit-scrollbar-thumb {
+  background: #E8E5DC;
+  border-radius: 4px;
+  border: 2px solid var(--color-white);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Page Texture Overlay - Simulated heavy gesso paper */
+.app-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heavy canvas grain paper noise overlay */
+.app-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.055;
+  pointer-events: none;
+  z-index: 99999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Headings */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--color-black);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-quick);
+}
+
+button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Redesigned Premium Buttons with Ripple Animations and High Contrast */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  padding: 0 40px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  border-radius: 4px;
+  border: 1px solid var(--color-black);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 4px 15px rgba(12, 12, 12, 0.1);
+  transition: var(--transition-quick);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 280%;
+  background: var(--color-gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.btn-primary:hover {
+  color: var(--color-black);
+  border-color: var(--color-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(197, 160, 89, 0.25);
+}
+
+.btn-primary:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 4px 10px rgba(12, 12, 12, 0.15);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  padding: 0 40px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  border-radius: 4px;
+  border: 2px solid var(--color-black);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 2px 10px rgba(12, 12, 12, 0.05);
+  transition: var(--transition-quick);
+}
+
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background-color: rgba(12, 12, 12, 0.03);
+  transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(12, 12, 12, 0.1);
+  border-color: var(--color-crimson);
+  color: var(--color-crimson);
+}
+
+.btn-secondary:hover::before {
+  height: 100%;
+}
+
+.btn-secondary:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Sections & Editorial Layouts */
+section {
+  padding: 120px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  section {
+    padding: 80px 24px;
+  }
+}
+
+.section-header {
+  text-align: left;
+  margin-bottom: 80px;
+  max-width: 700px;
+}
+
+.section-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-gold-dark);
+  margin-bottom: 16px;
+  font-weight: 700;
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(2.8rem, 8vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-family: var(--font-serif);
+}
+
+/* Fine Art Frames */
+.museum-frame {
+  background-color: var(--color-white);
+  padding: 24px;
+  box-shadow: var(--shadow-canvas);
+  border: 1px solid var(--border-color);
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.museum-frame:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-premium);
+  border-color: var(--color-gold);
+}
+
+/* Inputs - Premium Editorial styling */
+.input-group {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.input-label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 600;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: rgba(12, 12, 12, 0.02);
+  border: 1px solid var(--border-color-dark);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-black);
+  border-radius: 0;
+  transition: var(--transition-quick);
+}
+
+.input-field:focus {
+  outline: none;
+  background-color: rgba(12, 12, 12, 0.005);
+  border-color: var(--color-gold);
+  box-shadow: 0 4px 12px rgba(197, 160, 89, 0.08);
+}
+
+.whatsapp-pulse {
+  animation: waPulse 4s infinite ease-in-out;
+}
+
+@keyframes waPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+  }
+}
+
+/* Paint splats / brush decoration utilities */
+.brush-stroke-title {
+  position: relative;
+  display: inline-block;
+}
+
+.brush-stroke-under {
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background-color: var(--color-gold);
+  opacity: 0.3;
+  z-index: -1;
+  transform: skewX(-15deg);
+}
+
+/* Custom Page transitions components styling */
+.transition-block {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  pointer-events: none;
+}
+
+/* Unique Page Mood Gradients / Overlays */
+.mood-my-work {
+  background: radial-gradient(circle at 10% 10%, rgba(15, 44, 89, 0.03) 0%, transparent 60%),
+              radial-gradient(circle at 90% 80%, rgba(140, 28, 32, 0.02) 0%, transparent 60%);
+}
+
+.mood-workshops {
+  background: radial-gradient(circle at 90% 10%, rgba(13, 92, 58, 0.04) 0%, transparent 50%),
+              radial-gradient(circle at 10% 80%, rgba(200, 90, 50, 0.03) 0%, transparent 50%);
+}
+
+.mood-shop {
+  background: radial-gradient(circle at 50% 10%, rgba(0, 172, 193, 0.03) 0%, transparent 60%),
+              radial-gradient(circle at 10% 90%, rgba(197, 160, 89, 0.03) 0%, transparent 50%);
+}
+
+.mood-tutorials {
+  background: radial-gradient(circle at 10% 20%, rgba(12, 12, 12, 0.02) 0%, transparent 65%);
+}
+
+/* Mobile sticky bottom navbar offsets */
+@media (max-width: 800px) {
+  body {
+    padding-top: 72px !important; /* Space for the top header branding bar */
+    padding-bottom: 74px !important; /* Space for the sticky navigation bar */
+  }
+  .whatsapp-pulse {
+    bottom: 92px !important;
+  }
+  
+  /* Disable hover lifts & transforms on mobile for smooth tapping */
+  .btn-primary:hover, .btn-secondary:hover {
+    transform: none !important;
+    box-shadow: 0 4px 15px rgba(12, 12, 12, 0.1) !important;
+  }
+  .btn-primary::before {
+    display: none !important; /* Disable hover background fill expansion */
+  }
+  .refined-workshop-card:hover {
+    transform: none !important;
+    box-shadow: var(--shadow-flat) !important;
+  }
+  .refined-workshop-card:hover .workshop-img {
+    transform: none !important;
+  }
+  .gallery-artwork-card:hover .museum-matte-frame {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: var(--border-color) !important;
+  }
+  .gallery-artwork-card:hover .gallery-image {
+    transform: none !important;
+  }
+  .yt-video-card:hover {
+    transform: none !important;
+    box-shadow: var(--shadow-flat) !important;
+    border-color: var(--border-color) !important;
+  }
+  .yt-video-card:hover .yt-thumbnail-img {
+    transform: none !important;
+  }
+  .yt-video-card:hover .yt-play-btn {
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+  .buy-artwork-tag:hover {
+    color: var(--color-black) !important;
+    border-bottom-color: transparent !important;
+  }
+}
