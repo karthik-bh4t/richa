@@ -5,6 +5,16 @@ import { Instagram } from './Icons';
 export default function Contact({ settings }) {
   const [loading, setLoading] = useState(false);
 
+  const getInstagramHandle = (url) => {
+    if (!url) return '@richasartclub';
+    try {
+      const path = new URL(url).pathname.split('/').filter(Boolean)[0];
+      return path ? `@${path}` : '@richasartclub';
+    } catch {
+      return '@richasartclub';
+    }
+  };
+
   const handleGeneralEnquiry = () => {
     setLoading(true);
     const message = `Hi Richa! \uD83D\uDC4B I came across your art website and would love to learn more about private catalog acquisition and upcoming workshops.`;
@@ -98,7 +108,7 @@ export default function Contact({ settings }) {
               marginBottom: '36px'
             }}
           >
-            Have a question about canvas commissions, custom wall murals, or registration for workshops? Drop a line or visit the studio in Bangalore.
+            Have a question about canvas commissions, custom wall murals, or registration for workshops? Drop a line or visit the studio in Mysore.
           </p>
 
           {/* Structured Details Cards */}
@@ -183,7 +193,7 @@ export default function Contact({ settings }) {
                   style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-black)' }}
                   className="contact-anchor"
                 >
-                  @richasartclub_demo
+                  {getInstagramHandle(settings?.instagramUrl)}
                 </a>
               </div>
             </div>

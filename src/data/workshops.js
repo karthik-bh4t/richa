@@ -4,7 +4,7 @@ export const workshops = [
     title: "Watercolor Masterclass",
     date: "15 July 2026",
     time: "10:30 AM - 1:30 PM",
-    venue: "Richa's Art Studio, Bangalore",
+    venue: "Richa's Art Studio, Mysore",
     price: "1,500",
     seatsRemaining: 4,
     difficulty: "Beginner Friendly",

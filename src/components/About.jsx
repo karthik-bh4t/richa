@@ -13,7 +13,7 @@ export default function About() {
     {
       icon: Palette,
       title: 'Monumental Murals',
-      desc: 'Executed large-scale textured murals in IT hubs across Bangalore.'
+      desc: 'Executed large-scale textured murals in IT hubs across Mysore.'
     },
     {
       icon: Users,
