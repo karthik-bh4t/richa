@@ -377,7 +377,7 @@ export function CosmicSpectrum({ color = "original", blur = false }) {
           font-family: var(--font-serif);
           font-weight: 700;
           letter-spacing: -0.03em;
-          color: var(--color-black);
+          color: #D946EF;
           line-height: 1.1;
         }
 
