@@ -28,39 +28,25 @@ export default function Contact({ settings }) {
   };
 
   return (
-    <section id="contact" style={{ paddingTop: '100px', paddingBottom: '120px', position: 'relative' }}>
-      {/* Decorative background pigment washes blending with context */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '20%',
-          right: '-10%',
-          width: '350px',
-          height: '350px',
-          background: 'radial-gradient(circle, rgba(197, 160, 89, 0.12) 0%, transparent 75%)',
-          filter: 'blur(50px)',
-          zIndex: 0,
-          pointerEvents: 'none'
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '10%',
-          left: '-5%',
-          width: '300px',
-          height: '300px',
-          background: 'radial-gradient(circle, rgba(140, 28, 32, 0.08) 0%, transparent 75%)',
-          filter: 'blur(45px)',
-          zIndex: 0,
-          pointerEvents: 'none'
-        }}
-      />
-
+    <section
+      id="contact"
+      style={{
+        paddingTop: '100px',
+        paddingBottom: '120px',
+        position: 'relative',
+        backgroundColor: '#C2622D',
+        maxWidth: '100%',
+        width: '100vw',
+        marginLeft: 'calc(-50vw + 50%)',
+        marginRight: 'calc(-50vw + 50%)',
+        paddingLeft: 'max(40px, calc((100vw - 1200px)/2))',
+        paddingRight: 'max(40px, calc((100vw - 1200px)/2))',
+      }}
+    >
       {/* Page Header */}
-      <div className="section-header" style={{ position: 'relative', zIndex: 1 }}>
-        <span className="section-subtitle">Exhibition Desk</span>
-        <h2 className="section-title">Visit the Studio</h2>
+      <div className="section-header" style={{ position: 'relative', zIndex: 1, marginBottom: '60px' }}>
+        <span className="section-subtitle" style={{ color: '#D9A441', fontWeight: 700 }}>Exhibition Desk</span>
+        <h2 className="section-title" style={{ color: '#FFFDF8', fontStyle: 'normal' }}>Visit the Studio</h2>
       </div>
 
       <div
@@ -78,8 +64,9 @@ export default function Contact({ settings }) {
         {/* Left Column: Illustrated Info Card */}
         <div
           style={{
-            backgroundColor: 'var(--color-white)',
-            border: '1px solid var(--color-black)',
+            background: 'linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(255, 240, 243, 0.74))',
+            border: '1px solid rgba(211, 49, 91, 0.24)',
+            borderRadius: '8px',
             padding: '48px',
             display: 'flex',
             flexDirection: 'column',
@@ -118,7 +105,8 @@ export default function Contact({ settings }) {
                 style={{
                   width: '36px',
                   height: '36px',
-                  backgroundColor: 'var(--bg-beige)',
+                  background: 'linear-gradient(135deg, rgba(240, 184, 75, 0.24), rgba(25, 200, 210, 0.16))',
+                  borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -147,7 +135,8 @@ export default function Contact({ settings }) {
                 style={{
                   width: '36px',
                   height: '36px',
-                  backgroundColor: 'var(--bg-beige)',
+                  background: 'linear-gradient(135deg, rgba(217, 43, 161, 0.14), rgba(249, 217, 73, 0.18))',
+                  borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -174,7 +163,8 @@ export default function Contact({ settings }) {
                 style={{
                   width: '36px',
                   height: '36px',
-                  backgroundColor: 'var(--bg-beige)',
+                  background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(255, 107, 107, 0.16))',
+                  borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -223,9 +213,10 @@ export default function Contact({ settings }) {
         {/* Right Column: Framed Google Map embed */}
         <div
           style={{
-            backgroundColor: 'var(--color-white)',
+            background: 'linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(234, 251, 244, 0.72))',
             padding: '24px',
-            border: '1px solid var(--border-color)',
+            border: '1px solid rgba(0, 167, 157, 0.18)',
+            borderRadius: '8px',
             boxShadow: 'var(--shadow-canvas)',
             display: 'flex',
             flexDirection: 'column',

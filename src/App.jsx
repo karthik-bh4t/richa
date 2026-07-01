@@ -18,6 +18,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
 import { CosmicSpectrum } from './components/ui/cosmos-spectrum';
+import BrushStrokeDivider from './components/Divider';
 
 // Static Configuration
 import { config as settingsData } from './data/config.js';
@@ -40,11 +41,14 @@ export default function App() {
       case 'home':
         return (
           <>
-            <Hero />
+            <Hero onNavigate={handleNavigate} />
+            <BrushStrokeDivider color="var(--color-terracotta)" style={{ marginTop: '20px', marginBottom: '40px' }} />
             {/* Navigation hub cards */}
             <ExploreHub onNavigate={handleNavigate} />
+            <BrushStrokeDivider color="var(--color-ochre)" style={{ marginTop: '40px', marginBottom: '40px' }} />
             {/* Standout upcoming workshop booking card */}
             <FeaturedWorkshopSection settings={settingsData} />
+            <BrushStrokeDivider color="var(--color-teal)" style={{ marginTop: '40px', marginBottom: '40px' }} />
             {/* Contact Details */}
             <Contact settings={settingsData} />
           </>
@@ -66,9 +70,12 @@ export default function App() {
       default:
         return (
           <>
-            <Hero />
+            <Hero onNavigate={handleNavigate} />
+            <BrushStrokeDivider color="var(--color-terracotta)" style={{ marginTop: '20px', marginBottom: '40px' }} />
             <ExploreHub onNavigate={handleNavigate} />
+            <BrushStrokeDivider color="var(--color-ochre)" style={{ marginTop: '40px', marginBottom: '40px' }} />
             <FeaturedWorkshopSection settings={settingsData} />
+            <BrushStrokeDivider color="var(--color-teal)" style={{ marginTop: '40px', marginBottom: '40px' }} />
             <Contact settings={settingsData} />
           </>
         );

@@ -11,12 +11,25 @@ export default function Tutorials({ settings }) {
   }, []);
 
   return (
-    <section id="tutorials" style={{ paddingTop: '100px', paddingBottom: '160px' }}>
+    <section
+      id="tutorials"
+      style={{
+        paddingTop: '100px',
+        paddingBottom: '160px',
+        backgroundColor: '#3A6E70',
+        maxWidth: '100%',
+        width: '100vw',
+        marginLeft: 'calc(-50vw + 50%)',
+        marginRight: 'calc(-50vw + 50%)',
+        paddingLeft: 'max(40px, calc((100vw - 1200px)/2))',
+        paddingRight: 'max(40px, calc((100vw - 1200px)/2))',
+      }}
+    >
       {/* Editorial Header */}
       <div className="section-header">
-        <span className="section-subtitle">YouTube Studio</span>
-        <h2 className="section-title">Technique Guides</h2>
-        <p style={{ marginTop: '20px', color: 'var(--text-muted)', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
+        <span className="section-subtitle" style={{ color: '#D9A441', fontWeight: 700 }}>YouTube Studio</span>
+        <h2 className="section-title" style={{ color: '#FFFDF8', fontStyle: 'normal' }}>Technique Guides</h2>
+        <p style={{ marginTop: '20px', color: '#D4CEBF', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
           Explore our free video tutorials to learn pigments washes, heavy modeling texture paste, and portrait shading techniques.
         </p>
       </div>
@@ -46,7 +59,7 @@ export default function Tutorials({ settings }) {
                 color: 'var(--color-black)',
                 backgroundColor: 'var(--color-white)',
                 border: '1px solid var(--border-color)',
-                borderRadius: '8px',
+                borderRadius: '16px',
                 overflow: 'hidden',
                 boxShadow: 'var(--shadow-flat)',
                 transition: 'var(--transition-smooth)'

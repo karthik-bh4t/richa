@@ -9,7 +9,7 @@ export default function Footer({ settings }) {
     <footer
       style={{
         backgroundColor: 'var(--color-charcoal)',
-        color: 'var(--bg-warm)',
+        color: '#F7F1E3',
         padding: '50px 24px',
         borderTop: '1px solid rgba(255, 255, 255, 0.05)',
         marginTop: 'auto',
@@ -36,7 +36,8 @@ export default function Footer({ settings }) {
               width: '72px',
               height: '72px',
               borderRadius: '50%',
-              objectFit: 'cover'
+              objectFit: 'cover',
+              border: '2px solid #F7F1E3'
             }}
           />
           <div>

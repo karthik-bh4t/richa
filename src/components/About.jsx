@@ -37,11 +37,25 @@ export default function About() {
   ];
 
   return (
-    <section id="about" style={{ paddingTop: '100px', paddingBottom: '160px', overflow: 'hidden' }}>
+    <section
+      id="about"
+      style={{
+        paddingTop: '100px',
+        paddingBottom: '160px',
+        overflow: 'hidden',
+        backgroundColor: '#C2622D',
+        maxWidth: '100%',
+        width: '100vw',
+        marginLeft: 'calc(-50vw + 50%)',
+        marginRight: 'calc(-50vw + 50%)',
+        paddingLeft: 'max(40px, calc((100vw - 1200px)/2))',
+        paddingRight: 'max(40px, calc((100vw - 1200px)/2))',
+      }}
+    >
       {/* Page Header */}
       <div className="section-header">
-        <span className="section-subtitle">The Biography</span>
-        <h2 className="section-title">The Artist's Journey</h2>
+        <span className="section-subtitle" style={{ color: '#D9A441', fontWeight: 700 }}>The Biography</span>
+        <h2 className="section-title" style={{ color: '#FFFDF8', fontStyle: 'normal' }}>The Artist's Journey</h2>
       </div>
 
       {/* Row 1: Portrait Collage & Story */}
@@ -91,7 +105,7 @@ export default function About() {
               />
             </div>
             <div style={{ marginTop: '12px', textAlign: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '0.85rem', fontStyle: 'italic' }}>
+              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--color-black)' }}>
                 Richa, Founder & Instructor
               </span>
             </div>
@@ -121,7 +135,7 @@ export default function About() {
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.15em',
-              color: 'var(--color-gold-dark)',
+              color: '#D9A441',
               display: 'block',
               marginBottom: '16px'
             }}
@@ -135,7 +149,7 @@ export default function About() {
               fontSize: '2.4rem',
               fontWeight: 300,
               lineHeight: 1.15,
-              color: 'var(--color-black)',
+              color: '#FFFDF8',
               marginBottom: '24px'
             }}
           >
@@ -145,7 +159,7 @@ export default function About() {
           <p
             style={{
               fontSize: '1.05rem',
-              color: 'var(--text-muted)',
+              color: '#F7F1E3',
               fontWeight: 300,
               lineHeight: 1.8,
               marginBottom: '20px'
@@ -157,7 +171,7 @@ export default function About() {
           <p
             style={{
               fontSize: '1.05rem',
-              color: 'var(--text-muted)',
+              color: '#F7F1E3',
               fontWeight: 300,
               lineHeight: 1.8
             }}
@@ -174,7 +188,7 @@ export default function About() {
             fontFamily: 'var(--font-serif)',
             fontSize: '2rem',
             fontWeight: 400,
-            color: 'var(--color-black)',
+            color: '#FFFDF8',
             marginBottom: '40px',
             textAlign: 'center'
           }}
@@ -195,13 +209,15 @@ export default function About() {
                 key={idx}
                 style={{
                   padding: '32px',
-                  backgroundColor: 'var(--color-white)',
-                  border: '1px solid var(--border-color)',
+                  background: idx % 2 === 0
+                    ? 'linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(234, 251, 244, 0.78))'
+                    : 'linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(255, 240, 243, 0.78))',
+                  border: '1px solid rgba(12, 12, 12, 0.08)',
                   borderRadius: '6px',
                   boxShadow: 'var(--shadow-flat)'
                 }}
               >
-                <div style={{ color: 'var(--color-gold-dark)', marginBottom: '16px' }}>
+                <div style={{ color: idx % 2 === 0 ? 'var(--color-teal)' : 'var(--color-crimson)', marginBottom: '16px' }}>
                   <IconComponent size={28} />
                 </div>
                 <h4 style={{ fontSize: '0.92rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px' }}>

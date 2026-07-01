@@ -40,12 +40,25 @@ export default function Portfolio({ settings, limit }) {
   ];
 
   return (
-    <section id="portfolio" style={{ paddingTop: '100px', paddingBottom: '160px' }} className="mood-my-work">
+    <section
+      id="portfolio"
+      style={{
+        paddingTop: '100px',
+        paddingBottom: '160px',
+        backgroundColor: '#3A6E70',
+        maxWidth: '100%',
+        width: '100vw',
+        marginLeft: 'calc(-50vw + 50%)',
+        marginRight: 'calc(-50vw + 50%)',
+        paddingLeft: 'max(40px, calc((100vw - 1200px)/2))',
+        paddingRight: 'max(40px, calc((100vw - 1200px)/2))',
+      }}
+    >
       {/* Editorial Header */}
       <div className="section-header">
-        <span className="section-subtitle">Exhibition Catalog</span>
-        <h2 className="section-title">My Work</h2>
-        <p style={{ marginTop: '20px', color: 'var(--text-muted)', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
+        <span className="section-subtitle" style={{ color: '#D9A441', fontWeight: 700 }}>Exhibition Catalog</span>
+        <h2 className="section-title" style={{ color: '#FFFDF8', fontStyle: 'normal' }}>My Work</h2>
+        <p style={{ marginTop: '20px', color: '#D4CEBF', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
           A curated collection of original acrylic canvases, atmospheric watercolors, expressive charcoal studies, and monumental wall murals.
         </p>
       </div>
@@ -58,7 +71,7 @@ export default function Portfolio({ settings, limit }) {
           gap: '12px',
           flexWrap: 'wrap',
           marginBottom: '64px',
-          borderBottom: '1px solid var(--border-color)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.15)',
           paddingBottom: '20px'
         }}
       >
@@ -73,9 +86,10 @@ export default function Portfolio({ settings, limit }) {
               fontWeight: 600,
               textTransform: 'uppercase',
               letterSpacing: '0.15em',
-              backgroundColor: activeFilter === cat ? 'var(--color-black)' : 'transparent',
-              color: activeFilter === cat ? 'var(--color-white)' : 'var(--text-muted)',
-              border: activeFilter === cat ? '1px solid var(--color-black)' : '1px solid transparent',
+              background: activeFilter === cat ? '#D9A441' : 'rgba(255, 253, 248, 0.85)',
+              color: activeFilter === cat ? 'var(--color-white)' : 'var(--color-black)',
+              border: '1px solid transparent',
+              borderRadius: '999px',
               transition: 'var(--transition-quick)'
             }}
           >
@@ -120,8 +134,9 @@ export default function Portfolio({ settings, limit }) {
                         justifyContent: 'center',
                         alignItems: 'flex-start',
                         padding: '48px',
-                        backgroundColor: 'var(--bg-beige)',
-                        border: '1px solid var(--border-color)',
+                        background: 'linear-gradient(145deg, rgba(255, 243, 221, 0.96), rgba(255, 240, 243, 0.82))',
+                        border: '1px solid rgba(211, 49, 91, 0.22)',
+                        borderRadius: '8px',
                         textAlign: 'left',
                         gridColumn: 'span 1'
                       }}
@@ -170,8 +185,8 @@ export default function Portfolio({ settings, limit }) {
                     {/* The Museum White Mat & Frame */}
                     <div
                       style={{
-                        backgroundColor: isMobile ? 'transparent' : 'var(--color-white)',
-                        border: isMobile ? 'none' : '1px solid var(--border-color)',
+                        background: isMobile ? 'transparent' : 'linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(255, 243, 221, 0.72))',
+                        border: isMobile ? 'none' : '1px solid rgba(12, 12, 12, 0.09)',
                         padding: isMobile ? '0' : (isLargeHero ? '32px' : '20px'),
                         display: 'flex',
                         flexDirection: 'column',
@@ -200,13 +215,36 @@ export default function Portfolio({ settings, limit }) {
                           className="gallery-image"
                         />
 
+                        {/* Rough hand-torn paper deckled border overlay */}
+                        {!isMobile && (
+                          <svg
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                            style={{
+                              position: 'absolute',
+                              top: 0,
+                              left: 0,
+                              width: '100%',
+                              height: '100%',
+                              pointerEvents: 'none',
+                              zIndex: 2,
+                            }}
+                          >
+                            <path
+                              d="M -5,-5 L 105,-5 L 105,105 L -5,105 Z M 3,3 C 25,2 50,4 75,2 C 90,3 96,1 97,3 C 98,25 96,50 98,75 C 96,90 98,96 97,97 C 75,98 50,96 25,98 C 10,96 3,98 3,97 C 1,75 4,50 2,25 C 3,10 1,3 3,3 Z"
+                              fill="#FFFDF8"
+                              fillRule="evenodd"
+                            />
+                          </svg>
+                        )}
+
                         {/* Availability Tag */}
                         <div
                           style={{
                             position: 'absolute',
                             top: '16px',
                             right: '16px',
-                            backgroundColor: isSold ? 'var(--color-black)' : 'var(--color-gold)',
+                            background: isSold ? 'var(--color-black)' : 'linear-gradient(135deg, var(--color-teal), var(--color-turquoise))',
                             color: 'var(--color-white)',
                             padding: '4px 12px',
                             fontSize: '0.62rem',

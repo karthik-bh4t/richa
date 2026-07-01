@@ -61,12 +61,25 @@ export default function Commission({ settings }) {
   ];
 
   return (
-    <section id="custom-painting" style={{ paddingTop: '100px', paddingBottom: '160px' }}>
+    <section
+      id="custom-painting"
+      style={{
+        paddingTop: '100px',
+        paddingBottom: '160px',
+        backgroundColor: '#C2622D',
+        maxWidth: '100%',
+        width: '100vw',
+        marginLeft: 'calc(-50vw + 50%)',
+        marginRight: 'calc(-50vw + 50%)',
+        paddingLeft: 'max(40px, calc((100vw - 1200px)/2))',
+        paddingRight: 'max(40px, calc((100vw - 1200px)/2))',
+      }}
+    >
       {/* Page Header */}
       <div className="section-header">
-        <span className="section-subtitle">Bespoke Works</span>
-        <h2 className="section-title">Custom Paintings</h2>
-        <p style={{ marginTop: '20px', color: 'var(--text-muted)', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
+        <span className="section-subtitle" style={{ color: '#D9A441', fontWeight: 700 }}>Bespoke Works</span>
+        <h2 className="section-title" style={{ color: '#FFFDF8', fontStyle: 'normal' }}>Custom Paintings</h2>
+        <p style={{ marginTop: '20px', color: '#F7F1E3', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
           Translate your visual visions into an original piece of fine art. Commission custom-sized canvases or site-specific residential and commercial wall murals.
         </p>
       </div>
@@ -90,7 +103,7 @@ export default function Commission({ settings }) {
                 fontFamily: 'var(--font-serif)',
                 fontSize: '1.8rem',
                 fontWeight: 400,
-                color: 'var(--color-black)',
+                color: '#FFFDF8',
                 marginBottom: '32px'
               }}
             >

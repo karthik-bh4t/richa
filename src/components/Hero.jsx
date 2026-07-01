@@ -2,11 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-export default function Hero() {
+export default function Hero({ onNavigate }) {
   const [isMobile, setIsMobile] = useState(false);
   const [introStep, setIntroStep] = useState('canvas'); // 'canvas', 'painting', 'logo', 'done'
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [windowSize, setWindowSize] = useState({ width: 1200, height: 800 });
+  const [showScrollCue, setShowScrollCue] = useState(true);
 
   // Spring values for buttery smooth 3D parallax offsets (60fps) - Desktop Only
   const springConfig = { damping: 45, stiffness: 180, mass: 1.0 };
@@ -41,6 +42,10 @@ export default function Hero() {
       setWindowSize({ width: window.innerWidth, height: window.innerHeight });
     };
 
+    const handleScroll = () => {
+      setShowScrollCue(window.scrollY < 80);
+    };
+
     const handleMouseMove = (e) => {
       if (window.innerWidth < 800) return; // Skip parallax on mobile
       const x = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
@@ -53,6 +58,7 @@ export default function Hero() {
     handleResize();
     window.addEventListener('resize', handleResize);
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('scroll', handleScroll);
 
     return () => {
       clearTimeout(paintTimer);
@@ -61,6 +67,7 @@ export default function Hero() {
       window.removeEventListener('resize', checkMobile);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, [parallaxX, parallaxY]);
 
@@ -136,7 +143,10 @@ export default function Hero() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#EAE6DB',
+        background: `radial-gradient(ellipse at 20% 50%, rgba(217, 43, 161, 0.06) 0%, transparent 60%),
+                     radial-gradient(ellipse at 80% 50%, rgba(25, 200, 210, 0.06) 0%, transparent 60%),
+                     radial-gradient(ellipse at 50% 20%, rgba(249, 217, 73, 0.05) 0%, transparent 50%),
+                     var(--bg-canvas)`,
         maxWidth: '100%'
       }}
     >
@@ -152,105 +162,15 @@ export default function Hero() {
           x: isMobile ? 0 : tCanvasX,
           y: isMobile ? 0 : tCanvasY,
           zIndex: 1,
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.99' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasNoise)'/%3E%3C/svg%3E")`,
-          backgroundSize: '300px 300px',
+          backgroundImage: `linear-gradient(135deg, rgba(255, 253, 248, 0.1) 0%, transparent 100%), url('/assets/backgrounds/bg_wildflowers_clean.jpg'), url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.99' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasNoise)'/%3E%3C/svg%3E")`,
+          backgroundSize: 'cover, cover, 300px 300px',
+          backgroundPosition: 'center, center, left top',
+          backgroundRepeat: 'no-repeat, no-repeat, repeat',
           opacity: 0.98
         }}
         animate={{ scale: [1, 1.005, 1] }}
         transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
       />
-
-      {/* ========================================================= */}
-      {/* LAYER 1: Background Paint (Deep washes)                   */}
-      {/* ========================================================= */}
-      <motion.div
-        style={{
-          position: 'absolute',
-          width: '100%',
-          height: '100%',
-          x: isMobile ? 0 : tBgX,
-          y: isMobile ? 0 : tBgY,
-          zIndex: 2,
-          opacity: introStep === 'canvas' ? 0 : 1,
-          transition: 'opacity 1.5s ease-in-out',
-          pointerEvents: 'none'
-        }}
-      >
-        {/* Ultramarine blue wash */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '5%',
-            left: '-10%',
-            width: '65vw',
-            height: '60vh',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(15, 44, 89, 0.45) 0%, rgba(26, 35, 126, 0.15) 60%, transparent 80%)',
-            filter: 'blur(80px)',
-            mixBlendMode: 'multiply'
-          }}
-        />
-
-        {/* Cobalt Indigo Wash */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '2%',
-            right: '-12%',
-            width: '60vw',
-            height: '55vh',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(74, 20, 140, 0.35) 0%, rgba(26, 35, 126, 0.1) 50%, transparent 75%)',
-            filter: 'blur(90px)',
-            mixBlendMode: 'multiply'
-          }}
-        />
-      </motion.div>
-
-      {/* ========================================================= */}
-      {/* LAYER 2: Middleground Paint (Vibrant pigments)            */}
-      {/* ========================================================= */}
-      <motion.div
-        style={{
-          position: 'absolute',
-          width: '100%',
-          height: '100%',
-          x: isMobile ? 0 : tMgX,
-          y: isMobile ? 0 : tMgY,
-          zIndex: 3,
-          opacity: introStep === 'canvas' ? 0 : 1,
-          transition: 'opacity 1.8s ease-in-out',
-          pointerEvents: 'none'
-        }}
-      >
-        {/* Turquoise / Teal Wash */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '25%',
-            right: '15%',
-            width: '45vw',
-            height: '45vh',
-            background: 'radial-gradient(circle, rgba(0, 121, 107, 0.38) 0%, rgba(0, 172, 193, 0.15) 55%, transparent 75%)',
-            filter: 'blur(70px)',
-            mixBlendMode: 'color-burn'
-          }}
-        />
-
-        {/* Crimson pigment Wash */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '15%',
-            left: '8%',
-            width: '48vw',
-            height: '45vh',
-            background: 'radial-gradient(circle, rgba(140, 28, 32, 0.32) 0%, rgba(194, 24, 91, 0.1) 50%, transparent 80%)',
-            filter: 'blur(75px)',
-            mixBlendMode: 'multiply'
-          }}
-        />
-      </motion.div>
 
       {/* ========================================================= */}
       {/* LAYER 3: Main Sweeping Paint Stroke (Vector render)       */}
@@ -280,11 +200,10 @@ export default function Hero() {
               <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
             </filter>
             <linearGradient id="brushGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="var(--color-ultramarine)" />
-              <stop offset="25%" stopColor="var(--color-magenta)" />
-              <stop offset="50%" stopColor="var(--color-orange)" />
-              <stop offset="75%" stopColor="var(--color-gold)" />
-              <stop offset="100%" stopColor="var(--color-yellow)" />
+              <stop offset="0%" stopColor="#FFD3E0" />
+              <stop offset="35%" stopColor="#FFB3C6" />
+              <stop offset="70%" stopColor="#FB6F92" />
+              <stop offset="100%" stopColor="#FF85A1" />
             </linearGradient>
           </defs>
 
@@ -292,10 +211,10 @@ export default function Hero() {
             d="M -100 220 Q 420 360 820 420 T 1300 640"
             fill="none"
             stroke="url(#brushGrad)"
-            strokeWidth="110"
+            strokeWidth="140"
             strokeLinecap="round"
             filter="url(#brushTurbulence)"
-            opacity="0.88"
+            opacity="0.96"
             variants={sweepStrokeVariants}
             initial="initial"
             animate="paint"
@@ -304,50 +223,6 @@ export default function Hero() {
       </div>
 
       {/* ========================================================= */}
-      {/* LAYER 4: Foreground Gold Dust Accents                     */}
-      {/* ========================================================= */}
-      <motion.div
-        style={{
-          position: 'absolute',
-          width: '100%',
-          height: '100%',
-          x: isMobile ? 0 : tFgX,
-          y: isMobile ? 0 : tFgY,
-          zIndex: 5,
-          opacity: hasAssembled ? 1 : 0,
-          transition: 'opacity 2s ease-out',
-          pointerEvents: 'none'
-        }}
-      >
-        {/* Floating Gold Leaf Splats */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '32%',
-            left: '38%',
-            width: '180px',
-            height: '120px',
-            background: 'radial-gradient(circle at 35% 25%, #FCF3CF 0%, #C5A059 45%, #9A7D0A 90%)',
-            clipPath: 'polygon(12% 18%, 48% 8%, 88% 22%, 95% 48%, 68% 85%, 28% 90%, 8% 58%)',
-            opacity: 0.55,
-            filter: 'drop-shadow(0px 8px 16px rgba(12, 12, 12, 0.12))'
-          }}
-        />
-
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '38%',
-            right: '34%',
-            width: '90px',
-            height: '80px',
-            background: 'radial-gradient(circle at 30% 20%, #FCF3CF 0%, #C5A059 45%, #8C6A24 95%)',
-            clipPath: 'polygon(15% 0%, 80% 12%, 95% 60%, 40% 95%, 0% 50%)',
-            opacity: 0.5,
-            filter: 'drop-shadow(0px 4px 8px rgba(12, 12, 12, 0.1))'
-          }}
-        />
-      </motion.div>
 
       {/* ========================================================= */}
       {/* LAYER 5: Paintbrush Sweep Object (Intro overlay)          */}
@@ -390,10 +265,54 @@ export default function Hero() {
           padding: '0 24px',
           zIndex: 6,
           textAlign: 'center',
-          backgroundColor: 'rgba(252, 250, 246, 0.15)',
+          background: 'linear-gradient(180deg, rgba(255, 253, 248, 0.05) 0%, rgba(255, 234, 210, 0.18) 40%, rgba(234, 248, 255, 0.18) 70%, rgba(255, 253, 248, 0.08) 100%)',
           backdropFilter: 'none'
         }}
       >
+        {/* Large soft terracotta-into-ochre watercolour wash blob behind text */}
+        <motion.div
+          style={{
+            position: 'absolute',
+            width: 'clamp(300px, 50vw, 700px)',
+            height: 'clamp(300px, 50vh, 700px)',
+            zIndex: -1,
+            pointerEvents: 'none',
+            top: '12%',
+            left: '20%',
+          }}
+          animate={{
+            scale: [1, 1.15, 0.95, 1.08, 1],
+            x: [0, 20, -15, 15, 0],
+            y: [0, -10, 20, -15, 0],
+            opacity: [0.20, 0.32, 0.18, 0.28, 0.20]
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg viewBox="0 0 200 200" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
+            <defs>
+              <linearGradient id="heroBlobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="var(--color-crimson)" />
+                <stop offset="35%" stopColor="var(--color-magenta)" />
+                <stop offset="65%" stopColor="var(--color-turquoise)" />
+                <stop offset="100%" stopColor="var(--color-lemon)" />
+              </linearGradient>
+              <filter id="heroBlobBlur">
+                <feGaussianBlur stdDeviation="24" />
+              </filter>
+            </defs>
+            <path
+              d="M38.1,-53C51.5,-46.6,65.8,-38.7,72,-26.4C78.3,-14.2,76.5,2.4,70.9,17.2C65.3,32,55.9,45,43.5,53.4C31.1,61.8,15.6,65.7,0.3,65.2C-15,64.7,-29.9,59.9,-42.6,51.5C-55.2,43.1,-65.5,31.2,-70.6,17C-75.7,2.8,-75.7,-13.7,-69.6,-26.5C-63.5,-39.3,-51.4,-48.5,-38.5,-55.1C-25.6,-61.6,-12.8,-65.7,0.2,-66C13.2,-66.3,26.4,-62.7,38.1,-53Z"
+              transform="translate(100, 100)"
+              fill="url(#heroBlobGrad)"
+              filter="url(#heroBlobBlur)"
+            />
+          </svg>
+        </motion.div>
+
         <motion.div
           style={{
             display: 'flex',
@@ -418,6 +337,9 @@ export default function Hero() {
               boxShadow: 'var(--shadow-canvas)',
               marginBottom: '20px',
               backgroundColor: 'var(--color-white)',
+              marginTop: isMobile ? '40px' : '95px',
+              border: '3px solid var(--color-black)',
+              flexShrink: 0
             }}
           >
             <img
@@ -434,12 +356,13 @@ export default function Hero() {
           {/* Logo Title */}
           <h1
             style={{
-              fontSize: 'clamp(2.4rem, 8vw, 6rem)',
+              fontSize: 'clamp(2.4rem, 6vw, 4.2rem)',
               fontFamily: 'var(--font-serif)',
-              fontWeight: 400,
-              color: 'var(--color-black)',
+              fontWeight: 700,
+              color: '#0A0A0A',
               lineHeight: 1.05,
-              marginBottom: '12px'
+              marginBottom: '12px',
+              textShadow: '0 2px 12px rgba(255, 255, 255, 0.95), 0 1px 3px rgba(255, 255, 255, 0.9)'
             }}
           >
             Richa's Art Club
@@ -450,21 +373,53 @@ export default function Hero() {
             style={{
               fontFamily: 'var(--font-sans)',
               fontSize: 'clamp(0.72rem, 3.5vw, 0.9rem)',
-              color: 'var(--text-muted)',
-              fontWeight: 600,
+              color: '#111111',
+              fontWeight: 800,
               letterSpacing: '0.22em',
               textTransform: 'uppercase',
               maxWidth: '560px',
-              lineHeight: 1.5
+              lineHeight: 1.5,
+              marginBottom: '36px',
+              textShadow: '0 1px 8px rgba(255, 255, 255, 0.95), 0 1px 3px rgba(255, 255, 255, 0.9)'
             }}
           >
             Original Paintings • Creative Workshops • Custom Artwork
           </p>
+
+          {/* CTA Buttons Row */}
+          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '16px' }}>
+            <button
+              onClick={() => onNavigate && onNavigate('my-work')}
+              className="btn-primary"
+              style={{
+                height: '52px',
+                padding: '0 32px',
+                fontSize: '0.78rem',
+                letterSpacing: '0.18em'
+              }}
+            >
+              Explore Portfolio
+            </button>
+            <button
+              onClick={() => onNavigate && onNavigate('workshops')}
+              className="btn-secondary"
+              style={{
+                height: '52px',
+                padding: '0 32px',
+                fontSize: '0.78rem',
+                letterSpacing: '0.18em',
+                borderColor: 'var(--color-crimson)',
+                color: 'var(--color-crimson)'
+              }}
+            >
+              Book a Workshop
+            </button>
+          </div>
         </motion.div>
 
         {/* Scroll Indicator */}
         <AnimatePresence>
-          {introStep === 'done' && (
+          {introStep === 'done' && showScrollCue && !isMobile && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -472,7 +427,7 @@ export default function Hero() {
               transition={{ duration: 0.8 }}
               style={{
                 position: 'absolute',
-                bottom: '36px',
+                bottom: '30px',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',

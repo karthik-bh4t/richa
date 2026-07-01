@@ -28,12 +28,25 @@ export default function Shop({ settings, limit }) {
   };
 
   return (
-    <section id="shop" style={{ paddingTop: '100px', paddingBottom: '160px' }}>
+    <section
+      id="shop"
+      style={{
+        paddingTop: '100px',
+        paddingBottom: '160px',
+        backgroundColor: '#D9A441',
+        maxWidth: '100%',
+        width: '100vw',
+        marginLeft: 'calc(-50vw + 50%)',
+        marginRight: 'calc(-50vw + 50%)',
+        paddingLeft: 'max(40px, calc((100vw - 1200px)/2))',
+        paddingRight: 'max(40px, calc((100vw - 1200px)/2))',
+      }}
+    >
       {/* Page Header */}
       <div className="section-header">
-        <span className="section-subtitle">Boutique</span>
-        <h2 className="section-title">The Art Shop</h2>
-        <p style={{ marginTop: '20px', color: 'var(--text-muted)', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
+        <span className="section-subtitle" style={{ color: '#FFFDF8', fontWeight: 700 }}>Boutique</span>
+        <h2 className="section-title" style={{ color: '#2B2B2B', fontStyle: 'normal' }}>The Art Shop</h2>
+        <p style={{ marginTop: '20px', color: '#2B2B2B', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
           Acquire hand-signed fine art prints, original canvas paintings, and studio-grade supplies to start your own artistic journey.
         </p>
       </div>
@@ -46,7 +59,7 @@ export default function Shop({ settings, limit }) {
           gap: '12px',
           flexWrap: 'wrap',
           marginBottom: '56px',
-          borderBottom: '1px solid var(--border-color)',
+          borderBottom: '1px solid rgba(43, 43, 43, 0.15)',
           paddingBottom: '20px'
         }}
       >
@@ -61,9 +74,10 @@ export default function Shop({ settings, limit }) {
               fontWeight: 600,
               textTransform: 'uppercase',
               letterSpacing: '0.15em',
-              backgroundColor: activeFilter === cat ? 'var(--color-black)' : 'transparent',
-              color: activeFilter === cat ? 'var(--color-white)' : 'var(--text-muted)',
-              border: activeFilter === cat ? '1px solid var(--color-black)' : '1px solid transparent',
+              background: activeFilter === cat ? 'var(--color-black)' : 'rgba(255, 253, 248, 0.85)',
+              color: activeFilter === cat ? 'var(--color-white)' : 'var(--color-black)',
+              border: '1px solid transparent',
+              borderRadius: '999px',
               transition: 'var(--transition-quick)'
             }}
           >
@@ -89,8 +103,10 @@ export default function Shop({ settings, limit }) {
             <div
               key={item.id}
               style={{
-                backgroundColor: 'var(--color-white)',
-                border: '1px solid var(--border-color)',
+                background: 'linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(234, 248, 255, 0.78))',
+                border: '1px solid rgba(0, 167, 157, 0.18)',
+                borderRadius: '16px',
+                overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
                 position: 'relative',
@@ -162,7 +178,8 @@ export default function Shop({ settings, limit }) {
                     position: 'absolute',
                     top: '16px',
                     left: '16px',
-                    backgroundColor: 'var(--color-white)',
+                    background: 'linear-gradient(135deg, var(--color-lemon), var(--color-gold))',
+                    color: 'var(--color-black)',
                     padding: '4px 10px',
                     fontSize: '0.65rem',
                     fontWeight: 700,
@@ -242,8 +259,8 @@ export default function Shop({ settings, limit }) {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    backgroundColor: isSoldOut ? 'var(--bg-beige)' : 'var(--color-black)',
-                    borderColor: isSoldOut ? 'var(--border-color)' : 'var(--color-black)',
+                    background: isSoldOut ? 'var(--bg-beige)' : 'linear-gradient(135deg, var(--color-teal), var(--color-ultramarine))',
+                    borderColor: isSoldOut ? 'var(--border-color)' : 'transparent',
                     color: isSoldOut ? 'var(--text-muted)' : 'var(--color-white)',
                     cursor: isSoldOut ? 'not-allowed' : 'pointer'
                   }}

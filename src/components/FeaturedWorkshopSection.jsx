@@ -24,18 +24,33 @@ export default function FeaturedWorkshopSection({ settings }) {
   };
 
   return (
-    <section id="featured-workshop-section" style={{ paddingTop: '80px', paddingBottom: '100px' }}>
+    <section
+      id="featured-workshop-section"
+      style={{
+        paddingTop: '100px',
+        paddingBottom: '120px',
+        backgroundColor: '#D9A441',
+        maxWidth: '100%',
+        width: '100vw',
+        marginLeft: 'calc(-50vw + 50%)',
+        marginRight: 'calc(-50vw + 50%)',
+        paddingLeft: 'max(40px, calc((100vw - 1200px)/2))',
+        paddingRight: 'max(40px, calc((100vw - 1200px)/2))',
+      }}
+    >
       <div className="section-header" style={{ marginBottom: '48px' }}>
-        <span className="section-subtitle">Live Conversion Masterclass</span>
-        <h2 className="section-title">Featured Session</h2>
+        <span className="section-subtitle" style={{ color: '#FFFDF8', fontWeight: 700 }}>Live Conversion Masterclass</span>
+        <h2 className="section-title" style={{ color: '#2B2B2B', fontStyle: 'normal' }}>Featured Session</h2>
       </div>
 
       {/* Standout Visual Card */}
       <div
         style={{
-          border: '3px solid var(--color-crimson)',
-          backgroundColor: '#FFFBF9',
-          borderRadius: '12px',
+          border: '1px solid rgba(211, 49, 91, 0.28)',
+          background: "linear-gradient(135deg, rgba(58, 110, 112, 0.96), rgba(194, 98, 45, 0.92)), url('/assets/backgrounds/bg_warm_horizontal.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          borderRadius: '16px',
           overflow: 'hidden',
           boxShadow: 'var(--shadow-premium)',
           display: 'grid',
@@ -65,7 +80,7 @@ export default function FeaturedWorkshopSection({ settings }) {
               position: 'absolute',
               top: '24px',
               left: '24px',
-              backgroundColor: 'var(--color-crimson)',
+              background: 'linear-gradient(135deg, var(--color-terracotta), var(--color-ochre))',
               color: 'var(--color-white)',
               padding: '6px 16px',
               fontSize: '0.72rem',
@@ -73,7 +88,7 @@ export default function FeaturedWorkshopSection({ settings }) {
               textTransform: 'uppercase',
               letterSpacing: '0.12em',
               borderRadius: '4px',
-              boxShadow: '0 8px 24px rgba(140, 28, 32, 0.3)',
+              boxShadow: '0 8px 24px rgba(12, 12, 12, 0.2)',
               zIndex: 2
             }}
           >
@@ -117,7 +132,7 @@ export default function FeaturedWorkshopSection({ settings }) {
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.2em',
-              color: 'var(--color-crimson)',
+              color: 'var(--color-ochre)',
               marginBottom: '10px',
               display: 'block'
             }}
@@ -130,7 +145,7 @@ export default function FeaturedWorkshopSection({ settings }) {
               fontFamily: 'var(--font-serif)',
               fontSize: '2.4rem',
               fontWeight: 400,
-              color: 'var(--color-black)',
+              color: 'var(--color-white)',
               lineHeight: 1.15,
               marginBottom: '24px'
             }}
@@ -140,16 +155,16 @@ export default function FeaturedWorkshopSection({ settings }) {
 
           {/* Info grid */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '32px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem', color: 'var(--color-black)', fontWeight: 600 }}>
-              <Calendar size={16} color="var(--color-crimson)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem', color: '#F7F1E3', fontWeight: 600 }}>
+              <Calendar size={16} color="var(--color-ochre)" />
               <span>{upcoming.date}</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-              <Clock size={16} color="var(--color-crimson)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem', color: '#D4CEBF' }}>
+              <Clock size={16} color="var(--color-ochre)" />
               <span>{upcoming.time}</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-              <MapPin size={16} color="var(--color-crimson)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem', color: '#D4CEBF' }}>
+              <MapPin size={16} color="var(--color-ochre)" />
               <span>{upcoming.venue}</span>
             </div>
           </div>
@@ -158,19 +173,19 @@ export default function FeaturedWorkshopSection({ settings }) {
           {upcoming.seatsRemaining !== undefined && (
             <div style={{ marginBottom: '36px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.8rem', fontWeight: 700 }}>
-                <span style={{ color: 'var(--color-black)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ color: '#F7F1E3', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Users size={14} /> Class Capacity
                 </span>
-                <span style={{ color: 'var(--color-crimson)' }}>
+                <span style={{ color: 'var(--color-ochre)' }}>
                   Only {upcoming.seatsRemaining} seats left!
                 </span>
               </div>
-              <div style={{ width: '100%', height: '8px', backgroundColor: 'rgba(12, 12, 12, 0.05)', borderRadius: '4px', overflow: 'hidden' }}>
+              <div style={{ width: '100%', height: '8px', backgroundColor: 'rgba(255, 255, 255, 0.12)', borderRadius: '4px', overflow: 'hidden' }}>
                 <div
                   style={{
                     width: `${(upcoming.seatsRemaining / 15) * 100}%`,
                     height: '100%',
-                    backgroundColor: 'var(--color-crimson)',
+                    background: 'linear-gradient(90deg, var(--color-terracotta), var(--color-ochre))',
                     borderRadius: '4px'
                   }}
                 />
@@ -181,7 +196,7 @@ export default function FeaturedWorkshopSection({ settings }) {
           {/* Price & Primary CTA */}
           <div
             style={{
-              borderTop: '1px solid var(--border-color)',
+              borderTop: '1px solid rgba(255, 255, 255, 0.15)',
               paddingTop: '24px',
               display: 'flex',
               alignItems: 'center',
@@ -190,10 +205,10 @@ export default function FeaturedWorkshopSection({ settings }) {
             }}
           >
             <div>
-              <span style={{ fontSize: '0.68rem', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'block', letterSpacing: '0.08em', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.68rem', textTransform: 'uppercase', color: '#D4CEBF', display: 'block', letterSpacing: '0.08em', fontWeight: 700 }}>
                 Total Fee
               </span>
-              <span style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--color-black)' }}>
+              <span style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--color-white)' }}>
                 ₹{upcoming.price}
               </span>
             </div>
@@ -203,8 +218,8 @@ export default function FeaturedWorkshopSection({ settings }) {
               disabled={loading}
               className="btn-primary"
               style={{
-                backgroundColor: 'var(--color-crimson)',
-                borderColor: 'var(--color-crimson)',
+                background: 'linear-gradient(135deg, var(--color-terracotta), var(--color-ochre))',
+                borderColor: 'transparent',
                 color: 'var(--color-white)',
                 height: '58px',
                 padding: '0 32px',

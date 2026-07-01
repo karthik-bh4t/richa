@@ -382,7 +382,7 @@ export function CosmicSpectrum({ color = "original", blur = false }) {
         }
 
         .nav-bottom-center {
-          position: fixed;
+          position: absolute;
           bottom: 32px;
           left: 50%;
           transform: translateX(-50%);

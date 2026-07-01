@@ -25,13 +25,13 @@ function WorkshopCard({ workshop, whatsappNumber }) {
   return (
     <div
       style={{
-        backgroundColor: 'var(--color-white)',
+        background: 'linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(255, 240, 243, 0.55))',
         border: `2px solid ${accent}`,
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
         position: 'relative',
-        borderRadius: '8px',
+        borderRadius: '16px',
         overflow: 'hidden',
         boxShadow: 'var(--shadow-flat)',
         transition: 'var(--transition-smooth)'
@@ -69,7 +69,7 @@ function WorkshopCard({ workshop, whatsappNumber }) {
             position: 'absolute',
             top: '16px',
             left: '16px',
-            backgroundColor: 'var(--color-black)',
+            background: `linear-gradient(135deg, ${accent}, var(--color-orange))`,
             color: 'var(--color-white)',
             padding: '4px 10px',
             fontSize: '0.65rem',
@@ -154,7 +154,9 @@ function WorkshopCard({ workshop, whatsappNumber }) {
                 style={{
                   width: `${(workshop.seatsRemaining / 15) * 100}%`,
                   height: '100%',
-                  backgroundColor: workshop.seatsRemaining <= 3 ? 'var(--color-crimson)' : 'var(--color-emerald)',
+                  background: workshop.seatsRemaining <= 3
+                    ? 'linear-gradient(90deg, var(--color-crimson), var(--color-orange))'
+                    : 'linear-gradient(90deg, var(--color-emerald), var(--color-turquoise))',
                   borderRadius: '3px'
                 }}
               />
@@ -211,8 +213,8 @@ function WorkshopCard({ workshop, whatsappNumber }) {
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.08em',
-                  backgroundColor: accent,
-                  borderColor: accent,
+                  background: `linear-gradient(135deg, ${accent}, var(--color-orange))`,
+                  borderColor: 'transparent',
                   color: 'var(--color-white)',
                   height: '46px',
                   borderRadius: '4px'
@@ -255,12 +257,25 @@ export default function Workshops({ settings, limit }) {
   };
 
   return (
-    <section id="workshops" style={{ paddingTop: '100px', paddingBottom: '160px' }} className="mood-workshops">
+    <section
+      id="workshops"
+      style={{
+        paddingTop: '100px',
+        paddingBottom: '160px',
+        backgroundColor: '#D9A441',
+        maxWidth: '100%',
+        width: '100vw',
+        marginLeft: 'calc(-50vw + 50%)',
+        marginRight: 'calc(-50vw + 50%)',
+        paddingLeft: 'max(40px, calc((100vw - 1200px)/2))',
+        paddingRight: 'max(40px, calc((100vw - 1200px)/2))',
+      }}
+    >
       {/* Header */}
       <div className="section-header">
-        <span className="section-subtitle">Fine Art Academy</span>
-        <h2 className="section-title">Studio Masterclasses</h2>
-        <p style={{ marginTop: '20px', color: 'var(--text-muted)', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
+        <span className="section-subtitle" style={{ color: '#FFFDF8', fontWeight: 700 }}>Fine Art Academy</span>
+        <h2 className="section-title" style={{ color: '#2B2B2B', fontStyle: 'normal' }}>Studio Masterclasses</h2>
+        <p style={{ marginTop: '20px', color: '#2B2B2B', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
           Immerse yourself in fine art masterclasses. Participate in hands-on workshops exploring color flow dynamics, palette knives, and charcoal sketching.
         </p>
       </div>

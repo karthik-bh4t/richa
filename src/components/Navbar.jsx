@@ -69,10 +69,12 @@ export default function Navbar({ settings, currentView, onNavigate }) {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '0 60px',
-          backgroundColor: scrolled ? 'rgba(12, 12, 12, 0.96)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(15px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(15px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid transparent',
+          background: scrolled
+            ? 'rgba(255, 253, 248, 0.94)'
+            : 'linear-gradient(180deg, rgba(255, 253, 248, 0.72), rgba(255, 253, 248, 0))',
+          backdropFilter: 'blur(15px)',
+          WebkitBackdropFilter: 'blur(15px)',
+          borderBottom: scrolled ? '1px solid rgba(12, 12, 12, 0.08)' : '1px solid transparent',
           transition: 'background-color 0.4s ease, backdrop-filter 0.4s ease, border-bottom 0.4s ease, height 0.4s ease',
         }}
         className="desktop-header"
@@ -85,7 +87,7 @@ export default function Navbar({ settings, currentView, onNavigate }) {
             fontSize: '1.25rem',
             fontWeight: 500,
             letterSpacing: '0.06em',
-            color: scrolled ? 'var(--color-white)' : 'var(--color-black)',
+            color: 'var(--color-black)',
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
@@ -95,10 +97,12 @@ export default function Navbar({ settings, currentView, onNavigate }) {
             src="/assets/logo.jpg"
             alt="Richa's Art Club Logo"
             style={{
-              width: '56px',
-              height: '56px',
+              width: '44px',
+              height: '44px',
               borderRadius: '50%',
-              objectFit: 'cover'
+              objectFit: 'cover',
+              flexShrink: 0,
+              border: '2px solid var(--color-black)'
             }}
           />
           <span style={{ fontSize: '1.3rem', fontWeight: 700, letterSpacing: '0.03em' }}>RICHA'S ART CLUB</span>
@@ -126,7 +130,7 @@ export default function Navbar({ settings, currentView, onNavigate }) {
                   fontWeight: isActive ? 700 : 500,
                   textTransform: 'uppercase',
                   letterSpacing: '0.18em',
-                  color: isActive ? 'var(--color-gold)' : (scrolled ? 'var(--color-white)' : 'var(--color-black)'),
+                  color: isActive ? 'var(--color-crimson)' : 'var(--color-black)',
                   position: 'relative',
                   padding: '6px 0',
                 }}
@@ -143,7 +147,7 @@ export default function Navbar({ settings, currentView, onNavigate }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Profile"
-              style={{ color: scrolled ? 'var(--color-white)' : 'var(--color-black)', marginLeft: '8px' }}
+              style={{ color: 'var(--color-black)', marginLeft: '8px' }}
             >
               <Instagram size={18} />
             </a>
@@ -393,14 +397,14 @@ export default function Navbar({ settings, currentView, onNavigate }) {
           .desktop-header {
             padding: 0 16px !important;
             height: 72px !important;
-            background-color: rgba(12, 12, 12, 0.96) !important;
+            background-color: rgba(255, 253, 248, 0.96) !important;
             backdrop-filter: blur(15px) !important;
             -webkit-backdrop-filter: blur(15px) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-bottom: 1px solid rgba(12, 12, 12, 0.08) !important;
             display: flex !important;
           }
           .desktop-header a, .desktop-header span {
-            color: var(--color-white) !important;
+            color: var(--color-black) !important;
           }
           .desktop-nav-links {
             display: none !important;

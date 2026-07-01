@@ -1,27 +1,37 @@
 /* Richa's Art Club - Immersive Art Gallery Design System (Vanilla CSS) */
 
 :root {
-  /* Rich Paint Pigments Palette - Tate/MoMA Inspired */
-  --color-white: #FCFAF6;                /* Pure Gesso white */
-  --color-black: #0C0C0C;                /* Lamp Black pigment */
-  --color-ultramarine: #0F2C59;          /* Deep Ultramarine */
-  --color-crimson: #8C1C20;              /* Rich Crimson Alizarin */
-  --color-emerald: #0D5C3A;              /* Viridian / Sap Emerald */
-  --color-gold: #C5A059;                 /* Metallic Gold leaf Ochre */
-  --color-gold-dark: #A47E3B;            /* Shaded burnished gold */
-  --color-magenta: #C2185B;              /* Quinacridone Magenta */
-  --color-teal: #00796B;                 /* Deep Teal */
-  --color-orange: #E64A19;               /* Cadmium Orange */
-  --color-terracotta: #C85A32;           /* Terracotta pigment */
-  --color-purple: #4A148C;               /* Cobalt Purple */
-  --color-turquoise: #00ACC1;            /* Bright Turquoise */
-  --color-indigo: #1A237E;               /* Deep Indigo */
+  /* Hybrid Colorful mixed-medium Palette */
+  --color-white: #FFFDF8;                /* Pure Gesso white */
+  --color-black: #2B2B2B;                /* Deep Charcoal sketching tone */
+  --color-charcoal: #2B2B2B;
   
-  --bg-canvas: #FCFAF6;
-  --bg-beige: #F4F1EA;                   /* Unprimed Canvas Linen */
-  --border-color: rgba(12, 12, 12, 0.08);
-  --border-color-dark: rgba(12, 12, 12, 0.2);
-  --text-muted: #5C554F;                 /* Carbon ink wash text */
+  --color-terracotta: #C2622D;           /* Mural / clay tones */
+  --color-ochre: #D9A441;                /* Acrylic warmth */
+  --color-teal: #3A6E70;                 /* Muted teal / prussian blue */
+  --bg-canvas: #F7F1E3;                  /* Cream / paper base */
+  
+  /* Retained accent variables for specific mediums */
+  --color-ultramarine: #2446A6;
+  --color-crimson: #D3315B;
+  --color-emerald: #15885E;
+  --color-gold: #D9A441;
+  --color-gold-dark: #B7791F;
+  --color-magenta: #D92BA1;
+  --color-orange: #C2622D;
+  --color-purple: #7C3AED;
+  --color-turquoise: #19C8D2;
+  --color-indigo: #3843C9;
+  --color-lemon: #F9D949;
+  --color-coral: #FF6B6B;
+  
+  --bg-beige: #FFF3DD;                   /* Unprimed Canvas Linen */
+  --bg-blush: #FFF0F3;
+  --bg-mint: #EAFBF4;
+  --bg-sky: #EAF8FF;
+  --border-color: rgba(43, 43, 43, 0.08);
+  --border-color-dark: rgba(43, 43, 43, 0.2);
+  --text-muted: #62574E;                 /* Carbon ink wash text */
 
   /* Museum Lighting and Shadow depths */
   --shadow-flat: 0 2px 8px rgba(12, 12, 12, 0.04);
@@ -49,7 +59,13 @@
 }
 
 body {
-  background-color: var(--color-white);
+  background:
+    radial-gradient(circle at 5% 10%, rgba(249, 217, 73, 0.25) 0%, transparent 30%),
+    radial-gradient(circle at 95% 12%, rgba(25, 200, 210, 0.22) 0%, transparent 35%),
+    radial-gradient(circle at 50% 5%, rgba(255, 107, 107, 0.12) 0%, transparent 25%),
+    radial-gradient(circle at 10% 85%, rgba(217, 43, 161, 0.18) 0%, transparent 35%),
+    radial-gradient(circle at 92% 80%, rgba(194, 98, 45, 0.15) 0%, transparent 30%),
+    var(--bg-canvas);
   color: var(--color-black);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -82,6 +98,10 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.55), rgba(255, 248, 237, 0.86)),
+    radial-gradient(circle at 82% 34%, rgba(240, 184, 75, 0.12) 0%, transparent 30%),
+    radial-gradient(circle at 6% 46%, rgba(0, 167, 157, 0.10) 0%, transparent 34%);
 }
 
 /* Heavy canvas grain paper noise overlay */
@@ -96,6 +116,23 @@ body {
   pointer-events: none;
   z-index: 99999;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.app-container::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background:
+    linear-gradient(95deg, transparent 0 18%, rgba(217, 43, 161, 0.09) 18% 19%, transparent 19% 100%),
+    linear-gradient(165deg, transparent 0 74%, rgba(25, 200, 210, 0.12) 74% 75%, transparent 75% 100%);
+}
+
+.app-container > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Headings */
@@ -128,19 +165,19 @@ button {
   justify-content: center;
   height: 58px;
   padding: 0 40px;
-  background-color: var(--color-black);
+  background: linear-gradient(135deg, var(--color-crimson), var(--color-orange) 52%, var(--color-gold));
   color: var(--color-white);
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  border-radius: 4px;
-  border: 1px solid var(--color-black);
+  border-radius: 50px;
+  border: 1px solid rgba(12, 12, 12, 0.08);
   position: relative;
   overflow: hidden;
   z-index: 1;
-  box-shadow: 0 4px 15px rgba(12, 12, 12, 0.1);
+  box-shadow: 0 12px 30px rgba(211, 49, 91, 0.2);
   transition: var(--transition-quick);
 }
 
@@ -151,7 +188,7 @@ button {
   left: 50%;
   width: 140%;
   height: 280%;
-  background: var(--color-gold);
+  background: rgba(255, 255, 255, 0.25);
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(0);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -159,8 +196,8 @@ button {
 }
 
 .btn-primary:hover {
-  color: var(--color-black);
-  border-color: var(--color-gold);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.35);
   transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(197, 160, 89, 0.25);
 }
@@ -180,15 +217,15 @@ button {
   justify-content: center;
   height: 58px;
   padding: 0 40px;
-  background-color: var(--color-white);
+  background-color: rgba(255, 253, 248, 0.88);
   color: var(--color-black);
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  border-radius: 4px;
-  border: 2px solid var(--color-black);
+  border-radius: 50px;
+  border: 2px solid var(--color-teal);
   position: relative;
   overflow: hidden;
   z-index: 1;
@@ -248,7 +285,7 @@ section {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.3em;
-  color: var(--color-gold-dark);
+  color: var(--color-crimson);
   margin-bottom: 16px;
   font-weight: 700;
   display: block;
@@ -260,11 +297,26 @@ section {
   letter-spacing: -0.02em;
   line-height: 1.05;
   font-family: var(--font-serif);
+  position: relative;
+  width: fit-content;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  bottom: 0.04em;
+  width: 72%;
+  height: 0.18em;
+  background: linear-gradient(90deg, rgba(249, 217, 73, 0.62), rgba(25, 200, 210, 0.38), rgba(217, 43, 161, 0.32));
+  transform: rotate(-1.5deg);
+  z-index: -1;
 }
 
 /* Fine Art Frames */
 .museum-frame {
-  background-color: var(--color-white);
+  background:
+    linear-gradient(145deg, rgba(255, 253, 248, 0.95), rgba(255, 243, 221, 0.75));
   padding: 24px;
   box-shadow: var(--shadow-canvas);
   border: 1px solid var(--border-color);
@@ -360,22 +412,73 @@ section {
 
 /* Unique Page Mood Gradients / Overlays */
 .mood-my-work {
-  background: radial-gradient(circle at 10% 10%, rgba(15, 44, 89, 0.03) 0%, transparent 60%),
-              radial-gradient(circle at 90% 80%, rgba(140, 28, 32, 0.02) 0%, transparent 60%);
+  background: 
+    radial-gradient(circle at 10% 10%, rgba(36, 70, 166, 0.08) 0%, transparent 54%),
+    radial-gradient(circle at 90% 80%, rgba(217, 43, 161, 0.08) 0%, transparent 54%),
+    linear-gradient(rgba(255, 248, 237, 0.94), rgba(255, 248, 237, 0.94)),
+    url('/assets/backgrounds/bg_abstract_square.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
 }
 
 .mood-workshops {
-  background: radial-gradient(circle at 90% 10%, rgba(13, 92, 58, 0.04) 0%, transparent 50%),
-              radial-gradient(circle at 10% 80%, rgba(200, 90, 50, 0.03) 0%, transparent 50%);
+  background: 
+    radial-gradient(circle at 90% 10%, rgba(21, 136, 94, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 10% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+    linear-gradient(rgba(255, 248, 237, 0.94), rgba(255, 248, 237, 0.94)),
+    url('/assets/backgrounds/bg_warm_horizontal.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
 }
 
 .mood-shop {
-  background: radial-gradient(circle at 50% 10%, rgba(0, 172, 193, 0.03) 0%, transparent 60%),
-              radial-gradient(circle at 10% 90%, rgba(197, 160, 89, 0.03) 0%, transparent 50%);
+  background: 
+    radial-gradient(circle at 50% 10%, rgba(25, 200, 210, 0.10) 0%, transparent 60%),
+    radial-gradient(circle at 10% 90%, rgba(240, 184, 75, 0.14) 0%, transparent 50%),
+    linear-gradient(rgba(255, 248, 237, 0.94), rgba(255, 248, 237, 0.94)),
+    url('/assets/backgrounds/bg_abstract_square.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
 }
 
 .mood-tutorials {
-  background: radial-gradient(circle at 10% 20%, rgba(12, 12, 12, 0.02) 0%, transparent 65%);
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(36, 70, 166, 0.06) 0%, transparent 65%),
+    linear-gradient(rgba(255, 248, 237, 0.94), rgba(255, 248, 237, 0.94)),
+    url('/assets/backgrounds/bg_blue_horizontal.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+.mood-about {
+  background: 
+    linear-gradient(rgba(255, 248, 237, 0.92), rgba(255, 248, 237, 0.90)),
+    url('/assets/backgrounds/bg_flowers_vertical.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: bottom center;
+}
+
+.mood-contact {
+  background: 
+    linear-gradient(rgba(255, 248, 237, 0.94), rgba(255, 248, 237, 0.94)),
+    url('/assets/backgrounds/bg_blue_vertical.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.mood-commission {
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(217, 43, 161, 0.08) 0%, transparent 60%),
+    linear-gradient(rgba(255, 248, 237, 0.94), rgba(255, 248, 237, 0.94)),
+    url('/assets/backgrounds/bg_abstract_square.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
 }
 
 /* Mobile sticky bottom navbar offsets */
