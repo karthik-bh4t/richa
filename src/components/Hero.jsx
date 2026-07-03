@@ -98,7 +98,7 @@ export default function Hero({ onNavigate }) {
           x: isMobile ? 0 : tCanvasX,
           y: isMobile ? 0 : tCanvasY,
           zIndex: 1,
-          backgroundImage: `linear-gradient(135deg, rgba(255, 253, 248, 0.1) 0%, transparent 100%), url('/assets/backgrounds/bg_wildflowers_custom_3.jpg'), url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.99' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasNoise)'/%3E%3C/svg%3E")`,
+          backgroundImage: `linear-gradient(135deg, rgba(255, 253, 248, 0.1) 0%, transparent 100%), url('/assets/backgrounds/bg_wildflowers_custom_5.jpg'), url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.99' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasNoise)'/%3E%3C/svg%3E")`,
           backgroundSize: 'cover, cover, 300px 300px',
           backgroundPosition: 'center, center, left top',
           backgroundRepeat: 'no-repeat, no-repeat, repeat',
