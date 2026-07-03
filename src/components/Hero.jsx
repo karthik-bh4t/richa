@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
 
 export default function Hero({ onNavigate }) {
   const [isMobile, setIsMobile] = useState(false);
@@ -99,7 +98,7 @@ export default function Hero({ onNavigate }) {
           x: isMobile ? 0 : tCanvasX,
           y: isMobile ? 0 : tCanvasY,
           zIndex: 1,
-          backgroundImage: `linear-gradient(135deg, rgba(255, 253, 248, 0.1) 0%, transparent 100%), url('/assets/backgrounds/bg_wildflowers_clean.jpg'), url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.99' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasNoise)'/%3E%3C/svg%3E")`,
+          backgroundImage: `linear-gradient(135deg, rgba(255, 253, 248, 0.1) 0%, transparent 100%), url('/assets/backgrounds/bg_wildflowers_custom_3.jpg'), url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.99' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasNoise)'/%3E%3C/svg%3E")`,
           backgroundSize: 'cover, cover, 300px 300px',
           backgroundPosition: 'center, center, left top',
           backgroundRepeat: 'no-repeat, no-repeat, repeat',
@@ -126,60 +125,16 @@ export default function Hero({ onNavigate }) {
           padding: '0 24px',
           zIndex: 6,
           textAlign: 'center',
-          background: 'linear-gradient(180deg, rgba(255, 253, 248, 0.05) 0%, rgba(255, 234, 210, 0.18) 40%, rgba(234, 248, 255, 0.18) 70%, rgba(255, 253, 248, 0.08) 100%)',
+          background: 'transparent',
           backdropFilter: 'none'
         }}
       >
-        {/* Large soft terracotta-into-ochre watercolour wash blob behind text */}
-        <motion.div
-          style={{
-            position: 'absolute',
-            width: 'clamp(300px, 50vw, 700px)',
-            height: 'clamp(300px, 50vh, 700px)',
-            zIndex: -1,
-            pointerEvents: 'none',
-            top: '12%',
-            left: '20%',
-          }}
-          animate={{
-            scale: [1, 1.15, 0.95, 1.08, 1],
-            x: [0, 20, -15, 15, 0],
-            y: [0, -10, 20, -15, 0],
-            opacity: [0.20, 0.32, 0.18, 0.28, 0.20]
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        >
-          <svg viewBox="0 0 200 200" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
-            <defs>
-              <linearGradient id="heroBlobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="var(--color-crimson)" />
-                <stop offset="35%" stopColor="var(--color-magenta)" />
-                <stop offset="65%" stopColor="var(--color-turquoise)" />
-                <stop offset="100%" stopColor="var(--color-lemon)" />
-              </linearGradient>
-              <filter id="heroBlobBlur">
-                <feGaussianBlur stdDeviation="24" />
-              </filter>
-            </defs>
-            <path
-              d="M38.1,-53C51.5,-46.6,65.8,-38.7,72,-26.4C78.3,-14.2,76.5,2.4,70.9,17.2C65.3,32,55.9,45,43.5,53.4C31.1,61.8,15.6,65.7,0.3,65.2C-15,64.7,-29.9,59.9,-42.6,51.5C-55.2,43.1,-65.5,31.2,-70.6,17C-75.7,2.8,-75.7,-13.7,-69.6,-26.5C-63.5,-39.3,-51.4,-48.5,-38.5,-55.1C-25.6,-61.6,-12.8,-65.7,0.2,-66C13.2,-66.3,26.4,-62.7,38.1,-53Z"
-              transform="translate(100, 100)"
-              fill="url(#heroBlobGrad)"
-              filter="url(#heroBlobBlur)"
-            />
-          </svg>
-        </motion.div>
-
         <motion.div
           style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            textShadow: '0 2px 10px rgba(252, 250, 246, 0.95)'
+            textShadow: '0 1px 8px rgba(255, 255, 255, 0.95)'
           }}
           initial={{ opacity: 0, y: 15 }}
           animate={{
@@ -292,7 +247,6 @@ export default function Hero({ onNavigate }) {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: '6px',
                 color: 'var(--text-muted)',
                 fontSize: '0.65rem',
                 textTransform: 'uppercase',
@@ -301,12 +255,6 @@ export default function Hero({ onNavigate }) {
               }}
             >
               <span>Scroll to Explore</span>
-              <motion.div
-                animate={{ y: [0, 5, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <ChevronDown size={14} />
-              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>

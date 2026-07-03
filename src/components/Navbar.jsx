@@ -71,11 +71,11 @@ export default function Navbar({ settings, currentView, onNavigate }) {
           padding: '0 60px',
           background: scrolled
             ? 'rgba(255, 253, 248, 0.94)'
-            : 'linear-gradient(180deg, rgba(255, 253, 248, 0.72), rgba(255, 253, 248, 0))',
-          backdropFilter: 'blur(15px)',
-          WebkitBackdropFilter: 'blur(15px)',
+            : 'transparent',
+          backdropFilter: scrolled ? 'blur(15px)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(15px)' : 'none',
           borderBottom: scrolled ? '1px solid rgba(12, 12, 12, 0.08)' : '1px solid transparent',
-          transition: 'background-color 0.4s ease, backdrop-filter 0.4s ease, border-bottom 0.4s ease, height 0.4s ease',
+          transition: 'background 0.4s ease, backdrop-filter 0.4s ease, border-bottom 0.4s ease, height 0.4s ease',
         }}
         className="desktop-header"
       >
