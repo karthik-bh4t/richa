@@ -4,9 +4,8 @@ import { ChevronDown } from 'lucide-react';
 
 export default function Hero({ onNavigate }) {
   const [isMobile, setIsMobile] = useState(false);
-  const [introStep, setIntroStep] = useState('canvas'); // 'canvas', 'painting', 'logo', 'done'
+  const introStep = 'done'; // constant to load instantly
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [windowSize, setWindowSize] = useState({ width: 1200, height: 800 });
   const [showScrollCue, setShowScrollCue] = useState(true);
 
   // Spring values for buttery smooth 3D parallax offsets (60fps) - Desktop Only
@@ -21,27 +20,6 @@ export default function Hero({ onNavigate }) {
     checkMobile();
     window.addEventListener('resize', checkMobile);
 
-    // Sequence Timeline (Total ~4.5s)
-    // 0s to 0.4s: Blank paper texture sits still
-    // 0.4s to 1.8s: Brush paints diagonal stroke across the canvas
-    const paintTimer = setTimeout(() => {
-      setIntroStep('painting');
-    }, 400);
-
-    // 1.8s to 3.2s: Watercolor bleeding and gold leaf pigments fade in
-    const logoTimer = setTimeout(() => {
-      setIntroStep('logo');
-    }, 1800);
-
-    // 3.2s to 4.5s: Title reveals, gold dust settles, scroll indicator fades in
-    const doneTimer = setTimeout(() => {
-      setIntroStep('done');
-    }, 3200);
-
-    const handleResize = () => {
-      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
-    };
-
     const handleScroll = () => {
       setShowScrollCue(window.scrollY < 80);
     };
@@ -55,17 +33,11 @@ export default function Hero({ onNavigate }) {
       parallaxY.set(y);
     };
 
-    handleResize();
-    window.addEventListener('resize', handleResize);
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('scroll', handleScroll);
 
     return () => {
-      clearTimeout(paintTimer);
-      clearTimeout(logoTimer);
-      clearTimeout(doneTimer);
       window.removeEventListener('resize', checkMobile);
-      window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('scroll', handleScroll);
     };
@@ -92,41 +64,6 @@ export default function Hero({ onNavigate }) {
     tFgX.set(mousePos.x * 10);
     tFgY.set(mousePos.y * 10);
   }, [mousePos, isMobile, tCanvasX, tCanvasY, tBgX, tBgY, tMgX, tMgY, tFgX, tFgY]);
-
-  // Brush sweep keyframes
-  const brushVariants = {
-    initial: {
-      left: '-15%',
-      top: '20%',
-      rotate: 48,
-      opacity: 0,
-      scale: 1.2
-    },
-    paint: {
-      left: ['-5%', '35%', '70%', '115%'],
-      top: ['25%', '38%', '50%', '75%'],
-      rotate: [48, 54, 38, 15],
-      opacity: [1, 1, 1, 0],
-      scale: [1.1, 1.15, 1.05, 0.75],
-      transition: {
-        duration: 1.4,
-        ease: [0.25, 0.46, 0.45, 0.94],
-        delay: 0.4
-      }
-    }
-  };
-
-  const sweepStrokeVariants = {
-    initial: { pathLength: 0 },
-    paint: {
-      pathLength: 1,
-      transition: {
-        duration: 1.25,
-        ease: [0.25, 0.46, 0.45, 0.94],
-        delay: 0.45
-      }
-    }
-  };
 
   const hasAssembled = introStep === 'logo' || introStep === 'done';
 
@@ -171,82 +108,6 @@ export default function Hero({ onNavigate }) {
         animate={{ scale: [1, 1.005, 1] }}
         transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
       />
-
-      {/* ========================================================= */}
-      {/* LAYER 3: Main Sweeping Paint Stroke (Vector render)       */}
-      {/* ========================================================= */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          zIndex: 4,
-          pointerEvents: 'none',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center'
-        }}
-      >
-        <svg
-          viewBox="0 0 1200 800"
-          preserveAspectRatio="none"
-          style={{ width: '100%', height: '100%', overflow: 'visible' }}
-        >
-          <defs>
-            <filter id="brushTurbulence" x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-            <linearGradient id="brushGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FFD3E0" />
-              <stop offset="35%" stopColor="#FFB3C6" />
-              <stop offset="70%" stopColor="#FB6F92" />
-              <stop offset="100%" stopColor="#FF85A1" />
-            </linearGradient>
-          </defs>
-
-          <motion.path
-            d="M -100 220 Q 420 360 820 420 T 1300 640"
-            fill="none"
-            stroke="url(#brushGrad)"
-            strokeWidth="140"
-            strokeLinecap="round"
-            filter="url(#brushTurbulence)"
-            opacity="0.96"
-            variants={sweepStrokeVariants}
-            initial="initial"
-            animate="paint"
-          />
-        </svg>
-      </div>
-
-      {/* ========================================================= */}
-
-      {/* ========================================================= */}
-      {/* LAYER 5: Paintbrush Sweep Object (Intro overlay)          */}
-      {/* ========================================================= */}
-      <AnimatePresence>
-        {introStep === 'canvas' || introStep === 'painting' ? (
-          <motion.div
-            variants={brushVariants}
-            initial="initial"
-            animate="paint"
-            style={{
-              position: 'absolute',
-              width: '160px',
-              height: '160px',
-              zIndex: 10,
-              pointerEvents: 'none',
-              transformOrigin: 'bottom left',
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10,80 L20,70 L25,75 Z' fill='%235C4033'/%3E%3Cpath d='M20,70 L60,30 L65,35 L25,75 Z' fill='%23D2B48C'/%3E%3Cpath d='M60,30 L75,15 C80,10 90,20 85,25 L70,40 Z' fill='%238C1C20'/%3E%3Cpath d='M75,15 C78,12 83,12 85,15 C87,17 87,22 84,25 L80,21 Z' fill='%23C5A059'/%3E%3C/svg%3E")`,
-              backgroundSize: 'contain',
-              backgroundRepeat: 'no-repeat'
-            }}
-          />
-        ) : null}
-      </AnimatePresence>
 
       {/* ========================================================= */}
       {/* LAYER 6: Minimalist Typography & Title Reveal              */}
