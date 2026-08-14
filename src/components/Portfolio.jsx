@@ -93,36 +93,33 @@ export default function Portfolio({ settings, limit }) {
       }}
     >
       {/* Editorial Header */}
-      <div className="section-header" style={{ marginBottom: '48px' }}>
+      <div className="section-header" style={{ marginBottom: '32px' }}>
         <span className="section-subtitle" style={{ color: '#D9A441', fontWeight: 700 }}>Exhibition & Works</span>
         <h2 className="section-title" style={{ color: '#FFFDF8', fontStyle: 'normal' }}>My Work</h2>
-        <p style={{ marginTop: '16px', color: '#D4CEBF', fontSize: '1.05rem', fontWeight: 300, maxWidth: '640px' }}>
-          Explore key commercial collaborations, institution projects, original paintings, wall murals, and fine art collections.
-        </p>
       </div>
 
       {/* Dedicated My Collaborations Section (Positioned BEFORE artwork display) */}
       <div
         id="my-collaborations"
         style={{
-          marginBottom: '80px',
+          marginBottom: '48px',
           textAlign: 'left'
         }}
       >
-        <div style={{ marginBottom: '32px' }}>
+        <div style={{ marginBottom: '20px' }}>
           <span
             style={{
-              fontSize: '0.75rem',
+              fontSize: '0.7rem',
               fontWeight: 800,
-              letterSpacing: '0.2em',
+              letterSpacing: '0.18em',
               textTransform: 'uppercase',
               color: '#D9A441',
               display: 'inline-block',
-              padding: '6px 16px',
+              padding: '4px 14px',
               backgroundColor: 'rgba(217, 164, 65, 0.15)',
               borderRadius: '20px',
               border: '1px solid rgba(217, 164, 65, 0.3)',
-              marginBottom: '14px'
+              marginBottom: '10px'
             }}
           >
             INSTITUTIONS & COMMERCIAL PROJECTS
@@ -130,28 +127,25 @@ export default function Portfolio({ settings, limit }) {
           <h3
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(1.8rem, 4vw, 2.6rem)',
+              fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)',
               fontWeight: 400,
               color: '#FFFDF8',
-              marginBottom: '10px',
+              margin: 0,
               lineHeight: 1.2
             }}
           >
             My Collaborations
           </h3>
-          <p style={{ color: '#F7F1E3', fontSize: '1rem', fontWeight: 300, maxWidth: '720px', margin: 0, lineHeight: 1.6 }}>
-            Prominent wall mural projects, cafe interior artworks, architectural commissions, academic teaching, and cultural art retreats.
-          </p>
         </div>
 
-        {/* Collaborations Attractive List (No individual card boxes) */}
+        {/* Collaborations Compact Attractive List */}
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
             width: '100%',
-            borderTop: '1px solid rgba(255, 255, 255, 0.2)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
+            borderTop: '1px solid rgba(255, 255, 255, 0.18)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.18)',
           }}
         >
           {collaborations.map((collab, index) => {
@@ -163,99 +157,89 @@ export default function Portfolio({ settings, limit }) {
                 className="collab-list-item"
                 style={{
                   display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '24px',
-                  padding: '26px 20px',
-                  borderBottom: index !== collaborations.length - 1 ? '1px solid rgba(255, 255, 255, 0.12)' : 'none',
-                  borderLeft: '4px solid transparent',
-                  borderRadius: '6px',
-                  transition: 'all 0.3s ease',
-                  cursor: 'default'
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '16px',
+                  padding: '14px 16px',
+                  borderBottom: index !== collaborations.length - 1 ? '1px solid rgba(255, 255, 255, 0.1)' : 'none',
+                  borderLeft: '3px solid transparent',
+                  borderRadius: '4px',
+                  transition: 'all 0.25s ease',
+                  cursor: 'default',
+                  flexWrap: 'wrap'
                 }}
               >
-                {/* Icon Badge */}
-                <div
-                  style={{
-                    width: '46px',
-                    height: '46px',
-                    borderRadius: '12px',
-                    backgroundColor: 'rgba(217, 164, 65, 0.15)',
-                    border: '1px solid rgba(217, 164, 65, 0.3)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#D9A441',
-                    flexShrink: 0,
-                    marginTop: '2px'
-                  }}
-                >
-                  <IconComp size={22} />
-                </div>
-
-                {/* Main Content Details */}
-                <div style={{ flex: 1 }}>
+                {/* Left Side: Icon + Title + Subtitle */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: '1 1 320px' }}>
                   <div
                     style={{
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '10px',
+                      backgroundColor: 'rgba(217, 164, 65, 0.15)',
+                      border: '1px solid rgba(217, 164, 65, 0.3)',
                       display: 'flex',
                       alignItems: 'center',
-                      justifyContent: 'space-between',
-                      flexWrap: 'wrap',
-                      gap: '12px',
-                      marginBottom: '6px'
+                      justifyContent: 'center',
+                      color: '#D9A441',
+                      flexShrink: 0
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-                      <h4
-                        style={{
-                          fontFamily: 'var(--font-serif)',
-                          fontSize: '1.35rem',
-                          fontWeight: 600,
-                          color: '#FFFDF8',
-                          margin: 0,
-                          lineHeight: 1.25
-                        }}
-                      >
-                        {collab.title}
-                      </h4>
-                      <span
-                        style={{
-                          fontSize: '0.65rem',
-                          fontWeight: 800,
-                          letterSpacing: '0.12em',
-                          color: '#D9A441',
-                          backgroundColor: 'rgba(217, 164, 65, 0.15)',
-                          border: '1px solid rgba(217, 164, 65, 0.25)',
-                          padding: '3px 10px',
-                          borderRadius: '12px',
-                          textTransform: 'uppercase'
-                        }}
-                      >
-                        {collab.tag}
-                      </span>
-                    </div>
-
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        fontSize: '0.82rem',
-                        fontWeight: 600,
-                        color: '#D9A441'
-                      }}
-                    >
-                      <MapPin size={15} color="#D9A441" />
-                      <span>{collab.location}</span>
-                    </div>
+                    <IconComp size={18} />
                   </div>
 
-                  <p style={{ fontSize: '0.9rem', color: '#D9A441', fontWeight: 500, marginBottom: '8px', marginTop: '2px' }}>
-                    {collab.subtitle}
-                  </p>
+                  <div>
+                    <h4
+                      style={{
+                        fontFamily: 'var(--font-serif)',
+                        fontSize: '1.12rem',
+                        fontWeight: 600,
+                        color: '#FFFDF8',
+                        margin: 0,
+                        lineHeight: 1.2
+                      }}
+                    >
+                      {collab.title}
+                    </h4>
+                    <p style={{ fontSize: '0.82rem', color: '#D9A441', fontWeight: 500, margin: '2px 0 0 0' }}>
+                      {collab.subtitle}
+                    </p>
+                  </div>
+                </div>
 
-                  <p style={{ fontSize: '0.92rem', color: '#EAE6DF', lineHeight: 1.6, fontWeight: 300, margin: 0 }}>
-                    {collab.description}
-                  </p>
+                {/* Right Side: Tag Badge + Location */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+                  <span
+                    style={{
+                      fontSize: '0.62rem',
+                      fontWeight: 800,
+                      letterSpacing: '0.1em',
+                      color: '#D9A441',
+                      backgroundColor: 'rgba(217, 164, 65, 0.15)',
+                      border: '1px solid rgba(217, 164, 65, 0.25)',
+                      padding: '3px 10px',
+                      borderRadius: '10px',
+                      textTransform: 'uppercase',
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    {collab.tag}
+                  </span>
+
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      fontSize: '0.8rem',
+                      fontWeight: 600,
+                      color: '#F7F1E3',
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    <MapPin size={14} color="#D9A441" />
+                    <span>{collab.location}</span>
+                  </div>
                 </div>
               </div>
             );
@@ -264,14 +248,14 @@ export default function Portfolio({ settings, limit }) {
       </div>
 
       {/* Original Artworks Gallery Header & Filters */}
-      <div style={{ marginTop: '80px', marginBottom: '24px' }}>
+      <div style={{ marginTop: '48px', marginBottom: '20px' }}>
         <h3
           style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: 'clamp(1.8rem, 4vw, 2.4rem)',
+            fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)',
             fontWeight: 400,
             color: '#FFFDF8',
-            marginBottom: '16px'
+            marginBottom: '12px'
           }}
         >
           Artwork Gallery
