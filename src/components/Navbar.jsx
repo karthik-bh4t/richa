@@ -25,7 +25,6 @@ export default function Navbar({ settings, currentView, onNavigate }) {
     { label: 'Classes', view: 'classes' },
     { label: 'Workshops', view: 'workshops' },
     { label: 'Tutorials', view: 'tutorials' },
-    { label: 'Custom Paintings', view: 'custom-paintings' },
     { label: 'About', view: 'about' },
     { label: 'Contact', view: 'contact' },
   ];
@@ -40,7 +39,6 @@ export default function Navbar({ settings, currentView, onNavigate }) {
   const mobileSecondaryItems = [
     { label: 'Workshops', view: 'workshops' },
     { label: 'Tutorials', view: 'tutorials' },
-    { label: 'Custom Paintings', view: 'custom-paintings' },
     { label: 'About', view: 'about' },
   ];
 

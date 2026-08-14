@@ -176,8 +176,7 @@ function WorkshopCard({ workshop, whatsappNumber }) {
           }}
         >
           <div>
-            <span style={{ fontSize: '0.68rem', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'block', letterSpacing: '0.08em', fontWeight: 600 }}>Fee</span>
-            <span style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--color-black)' }}>₹{workshop.price}</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-black)' }}>Schedule & Details</span>
           </div>
 
           <div style={{ minWidth: '140px' }}>
@@ -230,7 +229,7 @@ function WorkshopCard({ workshop, whatsappNumber }) {
   );
 }
 
-export default function Workshops({ settings, limit }) {
+export default function Workshops({ settings, limit, onNavigate }) {
   const [workshopsList, setWorkshopsList] = useState([]);
   const [isMobile, setIsMobile] = useState(false);
   const [showPast, setShowPast] = useState(false);
@@ -238,19 +237,21 @@ export default function Workshops({ settings, limit }) {
 
   useEffect(() => {
     setWorkshopsList(workshops);
-    const checkMobile = () => setIsMobile(window.innerWidth < 800);
+
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   const displayWorkshops = limit ? workshopsList.slice(0, limit) : workshopsList;
-
   const upcoming = displayWorkshops.find(ws => ws.status?.toLowerCase() === 'upcoming');
   const past = displayWorkshops.filter(ws => ws.id !== upcoming?.id);
 
-  const handleNotifyClick = () => {
-    const message = `Hi Richa! \uD83D\uDC4B Please notify me when new workshops are available.`;
+  const handleNotifyMe = () => {
+    const message = `Hi Richa! 👋 Please notify me when new workshops are available.`;
     const encodedText = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
     window.open(whatsappUrl, '_blank');
@@ -278,6 +279,35 @@ export default function Workshops({ settings, limit }) {
         <p style={{ marginTop: '20px', color: '#2B2B2B', fontSize: '1.05rem', fontWeight: 300, maxWidth: '600px' }}>
           Immerse yourself in fine art masterclasses. Participate in hands-on workshops exploring color flow dynamics, palette knives, and charcoal sketching.
         </p>
+
+        {/* Previous Workshops Trigger Button */}
+        <div style={{ marginTop: '28px' }}>
+          <button
+            onClick={() => {
+              if (onNavigate) onNavigate('previous-workshops');
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }}
+            style={{
+              backgroundColor: '#2B2B2B',
+              color: '#FFFDF8',
+              border: 'none',
+              padding: '14px 32px',
+              borderRadius: '30px',
+              fontSize: '0.82rem',
+              fontWeight: 800,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              boxShadow: '0 8px 20px rgba(0,0,0,0.18)',
+              transition: 'all 0.25s ease'
+            }}
+          >
+            Previous Workshops →
+          </button>
+        </div>
       </div>
 
       {displayWorkshops.length > 0 ? (
@@ -378,7 +408,7 @@ export default function Workshops({ settings, limit }) {
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', fontStyle: 'italic', color: 'var(--text-muted)', marginBottom: '24px' }}>
             No upcoming masterclasses are listed at this time.
           </p>
-          <button onClick={handleNotifyClick} className="btn-primary" style={{ padding: '12px 30px' }}>
+          <button onClick={handleNotifyMe} className="btn-primary" style={{ padding: '12px 30px' }}>
             Get Notified
           </button>
         </div>

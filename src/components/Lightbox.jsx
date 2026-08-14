@@ -11,8 +11,8 @@ export default function Lightbox({ artwork, onClose, whatsappNumber }) {
   const handleBuyClick = () => {
     setLoading(true);
     
-    // Dynamic WhatsApp checkout message
-    const text = `Hi Richa! \uD83D\uDC4B I'm interested in purchasing the original painting "${artwork.title}" (${artwork.medium}, ${artwork.size}) listed at ₹${artwork.price}. Is it still available?`;
+    // Dynamic WhatsApp inquiry message
+    const text = `Hi Richa! 👋 I'm interested in your original artwork "${artwork.title}" (${artwork.medium}, ${artwork.size}). Is it currently available?`;
     const encodedText = encodeURIComponent(text);
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
 
@@ -254,12 +254,6 @@ export default function Lightbox({ artwork, onClose, whatsappNumber }) {
                   <td style={{ padding: '10px 0', color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>Dimensions</td>
                   <td style={{ padding: '10px 0', textAlign: 'right', fontWeight: 500, color: 'var(--color-black)', fontSize: '0.9rem' }}>{artwork.size}</td>
                 </tr>
-                {artwork.price && (
-                  <tr>
-                    <td style={{ padding: '10px 0', color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>Price</td>
-                    <td style={{ padding: '10px 0', textAlign: 'right', fontWeight: 700, color: 'var(--color-black)', fontSize: '1.2rem' }}>₹{artwork.price}</td>
-                  </tr>
-                )}
               </tbody>
             </table>
           </div>

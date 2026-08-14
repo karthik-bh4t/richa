@@ -23,15 +23,6 @@ export default function ExploreHub({ onNavigate }) {
       wash: 'linear-gradient(135deg, rgba(217, 164, 65, 0.35), rgba(249, 115, 22, 0.12), rgba(247, 241, 227, 0.10))'
     },
     {
-      id: 'custom-paintings',
-      title: 'Custom Painting',
-      subtitle: 'Commission Artwork',
-      icon: Brush,
-      accent: 'var(--color-terracotta)',
-      color: '#C2622D',
-      wash: 'linear-gradient(135deg, rgba(194, 98, 45, 0.35), rgba(217, 164, 65, 0.12), rgba(247, 241, 227, 0.10))'
-    },
-    {
       id: 'workshops',
       title: 'Workshops',
       subtitle: 'Upcoming Sessions',

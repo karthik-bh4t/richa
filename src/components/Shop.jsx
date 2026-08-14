@@ -16,7 +16,7 @@ export default function Shop({ settings, limit }) {
 
   const handleBuyClick = (item) => {
     setBuyingId(item.id);
-    const message = `Hi Richa! \uD83D\uDC4B I'm interested in purchasing the shop item "${item.title}" (${item.details}) priced at ₹${item.price}. Is it available?`;
+    const message = `Hi Richa! 👋 I'm interested in purchasing the shop item "${item.title}" (${item.details}). Is it available?`;
     const encodedText = encodeURIComponent(message);
     const whatsappNumber = settings?.whatsappNumber || '919535232320';
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
@@ -227,7 +227,7 @@ export default function Shop({ settings, limit }) {
                   {item.description}
                 </p>
 
-                {/* Pricing and Info Table */}
+                {/* Info Table */}
                 <div
                   style={{
                     borderTop: '1px solid var(--border-color)',
@@ -240,9 +240,6 @@ export default function Shop({ settings, limit }) {
                 >
                   <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em' }}>
                     {item.details}
-                  </span>
-                  <span style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--color-black)' }}>
-                    ₹{item.price}
                   </span>
                 </div>
 

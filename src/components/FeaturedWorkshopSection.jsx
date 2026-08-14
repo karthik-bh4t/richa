@@ -205,11 +205,8 @@ export default function FeaturedWorkshopSection({ settings }) {
             }}
           >
             <div>
-              <span style={{ fontSize: '0.68rem', textTransform: 'uppercase', color: '#D4CEBF', display: 'block', letterSpacing: '0.08em', fontWeight: 700 }}>
-                Total Fee
-              </span>
-              <span style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--color-white)' }}>
-                ₹{upcoming.price}
+              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-white)', letterSpacing: '0.04em' }}>
+                Inquire & Book Seats
               </span>
             </div>
 
@@ -235,6 +232,35 @@ export default function FeaturedWorkshopSection({ settings }) {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Previous Workshops Trigger Button */}
+      <div style={{ textAlign: 'center', marginTop: '36px' }}>
+        <button
+          onClick={() => {
+            if (onNavigate) onNavigate('previous-workshops');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }}
+          style={{
+            backgroundColor: '#2B2B2B',
+            color: '#FFFDF8',
+            border: 'none',
+            padding: '14px 32px',
+            borderRadius: '30px',
+            fontSize: '0.82rem',
+            fontWeight: 800,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            cursor: 'pointer',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 8px 20px rgba(0,0,0,0.18)',
+            transition: 'all 0.25s ease'
+          }}
+        >
+          Previous Workshops →
+        </button>
       </div>
 
       <style>{`

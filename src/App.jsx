@@ -12,7 +12,7 @@ import Portfolio from './components/Portfolio'; // Reused as My Work page
 import Workshops from './components/Workshops';
 import Tutorials from './components/Tutorials';
 import Classes from './components/Classes'; // Classes page
-import Commission from './components/Commission'; // Custom Paintings page
+import PreviousWorkshops from './components/PreviousWorkshops'; // Previous Workshops archive page
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -47,7 +47,7 @@ export default function App() {
             <ExploreHub onNavigate={handleNavigate} />
             <BrushStrokeDivider color="var(--color-ochre)" style={{ marginTop: '40px', marginBottom: '40px' }} />
             {/* Standout upcoming workshop booking card */}
-            <FeaturedWorkshopSection settings={settingsData} />
+            <FeaturedWorkshopSection settings={settingsData} onNavigate={handleNavigate} />
             <BrushStrokeDivider color="var(--color-teal)" style={{ marginTop: '40px', marginBottom: '40px' }} />
             {/* Contact Details */}
             <Contact settings={settingsData} />
@@ -58,10 +58,10 @@ export default function App() {
       case 'classes':
       case 'shop':
         return <Classes settings={settingsData} onNavigate={handleNavigate} />;
-      case 'custom-paintings':
-        return <Commission settings={settingsData} />;
       case 'workshops':
-        return <Workshops settings={settingsData} />;
+        return <Workshops settings={settingsData} onNavigate={handleNavigate} />;
+      case 'previous-workshops':
+        return <PreviousWorkshops settings={settingsData} onNavigate={handleNavigate} />;
       case 'tutorials':
         return <Tutorials settings={settingsData} onNavigate={handleNavigate} />;
       case 'about':
