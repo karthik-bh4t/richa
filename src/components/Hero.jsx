@@ -199,7 +199,7 @@ export default function Hero({ onNavigate }) {
               textShadow: '0 1px 8px rgba(255, 255, 255, 0.95), 0 1px 3px rgba(255, 255, 255, 0.9)'
             }}
           >
-            Original Paintings • Creative Workshops • Custom Artwork
+            Original Artwork • Creative Workshops • Paint Parties • Online & Offline Classes
           </p>
 
           {/* CTA Buttons Row */}

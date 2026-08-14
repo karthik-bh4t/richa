@@ -22,9 +22,9 @@ export default function Navbar({ settings, currentView, onNavigate }) {
   const desktopNavItems = [
     { label: 'Home', view: 'home' },
     { label: 'My Work', view: 'my-work' },
+    { label: 'Classes', view: 'classes' },
     { label: 'Workshops', view: 'workshops' },
     { label: 'Tutorials', view: 'tutorials' },
-    { label: 'Shop', view: 'shop' },
     { label: 'Custom Paintings', view: 'custom-paintings' },
     { label: 'About', view: 'about' },
     { label: 'Contact', view: 'contact' },
@@ -33,12 +33,12 @@ export default function Navbar({ settings, currentView, onNavigate }) {
   const mobilePrimaryItems = [
     { label: 'Home', view: 'home', icon: Home },
     { label: 'My Work', view: 'my-work', icon: Palette },
-    { label: 'Workshop', view: 'workshops', icon: GraduationCap },
+    { label: 'Classes', view: 'classes', icon: GraduationCap },
     { label: 'Contact', view: 'contact', icon: MessageSquare },
   ];
 
   const mobileSecondaryItems = [
-    { label: 'Shop', view: 'shop' },
+    { label: 'Workshops', view: 'workshops' },
     { label: 'Tutorials', view: 'tutorials' },
     { label: 'Custom Paintings', view: 'custom-paintings' },
     { label: 'About', view: 'about' },

@@ -34,7 +34,7 @@ export default function Contact({ settings }) {
         paddingTop: '100px',
         paddingBottom: '120px',
         position: 'relative',
-        backgroundColor: '#C2622D',
+        backgroundColor: '#1C252E',
         maxWidth: '100%',
         width: '100vw',
         marginLeft: 'calc(-50vw + 50%)',

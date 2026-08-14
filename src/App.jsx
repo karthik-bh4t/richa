@@ -11,7 +11,7 @@ import FeaturedWorkshopSection from './components/FeaturedWorkshopSection'; // S
 import Portfolio from './components/Portfolio'; // Reused as My Work page
 import Workshops from './components/Workshops';
 import Tutorials from './components/Tutorials';
-import Shop from './components/Shop'; // Buy Artwork page
+import Classes from './components/Classes'; // Classes page
 import Commission from './components/Commission'; // Custom Paintings page
 import About from './components/About';
 import Contact from './components/Contact';
@@ -55,14 +55,15 @@ export default function App() {
         );
       case 'my-work':
         return <Portfolio settings={settingsData} />;
+      case 'classes':
       case 'shop':
-        return <Shop settings={settingsData} />;
+        return <Classes settings={settingsData} onNavigate={handleNavigate} />;
       case 'custom-paintings':
         return <Commission settings={settingsData} />;
       case 'workshops':
         return <Workshops settings={settingsData} />;
       case 'tutorials':
-        return <Tutorials settings={settingsData} />;
+        return <Tutorials settings={settingsData} onNavigate={handleNavigate} />;
       case 'about':
         return <About />;
       case 'contact':

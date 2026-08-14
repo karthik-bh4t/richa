@@ -66,7 +66,8 @@ export default function Commission({ settings }) {
       style={{
         paddingTop: '100px',
         paddingBottom: '160px',
-        backgroundColor: '#C2622D',
+        backgroundColor: '#1C252E',
+        color: '#FFFDF8',
         maxWidth: '100%',
         width: '100vw',
         marginLeft: 'calc(-50vw + 50%)',

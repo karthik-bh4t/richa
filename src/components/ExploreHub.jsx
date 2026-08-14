@@ -14,10 +14,10 @@ export default function ExploreHub({ onNavigate }) {
       wash: 'linear-gradient(135deg, rgba(58, 110, 112, 0.35), rgba(0, 167, 157, 0.15), rgba(247, 241, 227, 0.10))'
     },
     {
-      id: 'shop',
-      title: 'Buy Artwork',
-      subtitle: 'Original Paintings',
-      icon: ShoppingBag,
+      id: 'classes',
+      title: 'Classes',
+      subtitle: 'Online & Offline Courses',
+      icon: GraduationCap,
       accent: 'var(--color-ochre)',
       color: '#D9A441',
       wash: 'linear-gradient(135deg, rgba(217, 164, 65, 0.35), rgba(249, 115, 22, 0.12), rgba(247, 241, 227, 0.10))'
