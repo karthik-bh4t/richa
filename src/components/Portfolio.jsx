@@ -156,35 +156,12 @@ export default function Portfolio({ settings, limit }) {
                 key={collab.id}
                 className="collab-list-item"
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '16px',
-                  padding: '14px 16px',
                   borderBottom: index !== collaborations.length - 1 ? '1px solid rgba(255, 255, 255, 0.1)' : 'none',
-                  borderLeft: '3px solid transparent',
-                  borderRadius: '4px',
-                  transition: 'all 0.25s ease',
-                  cursor: 'default',
-                  flexWrap: 'wrap'
                 }}
               >
                 {/* Left Side: Icon + Title + Subtitle */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: '1 1 320px' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      backgroundColor: 'rgba(217, 164, 65, 0.15)',
-                      border: '1px solid rgba(217, 164, 65, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#D9A441',
-                      flexShrink: 0
-                    }}
-                  >
+                <div className="collab-item-main">
+                  <div className="collab-item-icon">
                     <IconComp size={18} />
                   </div>
 
@@ -208,7 +185,7 @@ export default function Portfolio({ settings, limit }) {
                 </div>
 
                 {/* Right Side: Tag Badge + Location */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+                <div className="collab-item-meta">
                   <span
                     style={{
                       fontSize: '0.62rem',
@@ -413,19 +390,87 @@ export default function Portfolio({ settings, limit }) {
         .artwork-grid-card:hover .artwork-img-fit {
           transform: scale(1.03);
         }
+        .collab-list-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 14px 16px;
+          border-left: 3px solid transparent;
+          border-radius: 4px;
+          transition: all 0.25s ease;
+          cursor: default;
+        }
+        .collab-item-main {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          flex: 1 1 auto;
+        }
+        .collab-item-icon {
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
+          background-color: rgba(217, 164, 65, 0.15);
+          border: 1px solid rgba(217, 164, 65, 0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #D9A441;
+          flex-shrink: 0;
+        }
+        .collab-item-meta {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
         .collab-list-item:hover {
           background-color: rgba(255, 255, 255, 0.07);
           border-left-color: #D9A441 !important;
           padding-left: 28px !important;
         }
-        @media (max-width: 640px) {
+        @media (max-width: 768px) {
+          #my-collaborations {
+            margin-bottom: 24px !important;
+          }
           .collab-list-item {
             flex-direction: column !important;
-            gap: 14px !important;
-            padding-left: 14px !important;
+            align-items: flex-start !important;
+            justify-content: flex-start !important;
+            gap: 6px !important;
+            padding: 10px 10px !important;
+            height: auto !important;
+            min-height: 0 !important;
+          }
+          .collab-item-main {
+            flex: 0 0 auto !important;
+            width: 100% !important;
+            gap: 10px !important;
+            height: auto !important;
+            min-height: 0 !important;
+          }
+          .collab-item-icon {
+            width: 32px !important;
+            height: 32px !important;
+          }
+          .collab-item-main h4 {
+            font-size: 0.98rem !important;
+          }
+          .collab-item-main p {
+            font-size: 0.76rem !important;
+          }
+          .collab-item-meta {
+            flex: 0 0 auto !important;
+            width: 100% !important;
+            gap: 8px !important;
+            justify-content: space-between !important;
+            padding-left: 42px !important;
+            box-sizing: border-box !important;
+            height: auto !important;
+            min-height: 0 !important;
           }
           .collab-list-item:hover {
-            padding-left: 18px !important;
+            padding-left: 10px !important;
           }
         }
       `}</style>
