@@ -204,6 +204,7 @@ export default function Portfolio({ settings, limit }) {
                   </span>
 
                   <div
+                    className="collab-location"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -211,11 +212,10 @@ export default function Portfolio({ settings, limit }) {
                       fontSize: '0.8rem',
                       fontWeight: 600,
                       color: '#F7F1E3',
-                      whiteSpace: 'nowrap'
                     }}
                   >
-                    <MapPin size={14} color="#D9A441" />
-                    <span>{collab.location}</span>
+                    <MapPin size={14} color="#D9A441" style={{ flexShrink: 0 }} />
+                    <span style={{ wordBreak: 'break-word' }}>{collab.location}</span>
                   </div>
                 </div>
               </div>
@@ -462,12 +462,18 @@ export default function Portfolio({ settings, limit }) {
           .collab-item-meta {
             flex: 0 0 auto !important;
             width: 100% !important;
-            gap: 8px !important;
-            justify-content: space-between !important;
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 6px 12px !important;
             padding-left: 42px !important;
             box-sizing: border-box !important;
             height: auto !important;
             min-height: 0 !important;
+          }
+          .collab-location {
+            font-size: 0.78rem !important;
           }
           .collab-list-item:hover {
             padding-left: 10px !important;
