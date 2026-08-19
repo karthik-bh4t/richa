@@ -75,7 +75,7 @@ export default function App() {
             <BrushStrokeDivider color="var(--color-terracotta)" style={{ marginTop: '20px', marginBottom: '40px' }} />
             <ExploreHub onNavigate={handleNavigate} />
             <BrushStrokeDivider color="var(--color-ochre)" style={{ marginTop: '40px', marginBottom: '40px' }} />
-            <FeaturedWorkshopSection settings={settingsData} />
+            <FeaturedWorkshopSection settings={settingsData} onNavigate={handleNavigate} />
             <BrushStrokeDivider color="var(--color-teal)" style={{ marginTop: '40px', marginBottom: '40px' }} />
             <Contact settings={settingsData} />
           </>

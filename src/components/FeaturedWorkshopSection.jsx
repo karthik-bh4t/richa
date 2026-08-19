@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Calendar, MapPin, Clock, Users, ArrowRight } from 'lucide-react';
 import { workshops } from '../data/workshops.js';
 
-export default function FeaturedWorkshopSection({ settings }) {
+export default function FeaturedWorkshopSection({ settings, onNavigate }) {
   const [loading, setLoading] = useState(false);
   const whatsappNumber = settings?.whatsappNumber || '919535232320';
 
