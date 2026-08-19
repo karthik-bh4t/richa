@@ -9,7 +9,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
   const pastWorkshops = [
     {
       id: 'past-sculpture-01',
-      title: 'Sculpture Art & 3D Clay Floral Masterclass',
+      title: 'Sculpture Art',
       category: 'Sculpture Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
@@ -27,7 +27,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-texture-01',
-      title: 'Heavy Texture & Peacock Impasto Masterclass',
+      title: 'Texture Art',
       category: 'Texture Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
@@ -45,7 +45,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-acrylic-portrait-01',
-      title: 'Devotional & Classical Acrylic Portrait Masterclass',
+      title: 'Acrylic Portrait',
       category: 'Acrylic Portrait',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
@@ -63,7 +63,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-charcoal-lion-01',
-      title: 'Wildlife Realism & Charcoal Lion Masterclass',
+      title: 'Charcoal Art',
       category: 'Charcoal Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
@@ -81,7 +81,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-gold-foil-01',
-      title: 'Gilded Gold Leaf & Botanical Canvas Masterclass',
+      title: 'Gold Foil Art',
       category: 'Gold Foil Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
@@ -99,12 +99,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-doodle-books-01',
-      title: 'Creative Doodle Art & Custom Book Lettering Workshop',
-      category: 'Doodle Art',
+      title: 'Doodle Art on Books',
+      category: 'Doodle Art on Books',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
       image: '/assets/workshops/doodle_art_books_workshop.jpg',
-      badge: 'DOODLE & LETTERING',
+      badge: 'DOODLE ART ON BOOKS',
       badgeColor: '#D3315B',
       medium: 'Fine Tip Graphic Liners, Acrylic Markers & Custom Wooden Book Boards',
       highlights: [
@@ -117,12 +117,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-air-dry-clay-01',
-      title: 'Air Dry Clay Floral Frame & Mirror Sculpting Workshop',
-      category: 'Air Dry Clay',
+      title: 'Air Dry Clay Session',
+      category: 'Air Dry Clay Session',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
       image: '/assets/workshops/air_dry_clay_workshop.jpg',
-      badge: 'AIR DRY CLAY',
+      badge: 'AIR DRY CLAY SESSION',
       badgeColor: '#3A6E70',
       medium: 'Lightweight Air Dry Clay, Sculpting Tools, Floral Molds & Pastels',
       highlights: [
@@ -135,12 +135,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-tote-minions-01',
-      title: 'Custom Minions Tote Bag Fabric Painting Workshop',
-      category: 'Fabric & Tote Art',
+      title: 'Tote Bag Painting',
+      category: 'Tote Bag Painting',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Outdoor Garden Mysore',
       image: '/assets/workshops/tote_bag_minions_workshop.jpg',
-      badge: 'FABRIC & TOTE ART',
+      badge: 'TOTE BAG PAINTING',
       badgeColor: '#D9A441',
       medium: 'Eco-Friendly Jute & Cotton Canvas Tote Bags, Fabric Acrylic Paints & Heat Setting',
       highlights: [
@@ -153,12 +153,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-tote-butterfly-01',
-      title: 'Botanical Butterfly Fabric Tote Bag Art Workshop',
-      category: 'Fabric & Tote Art',
+      title: 'Tote Bag Art',
+      category: 'Tote Bag Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
       image: '/assets/workshops/tote_bag_butterflies_workshop.jpg',
-      badge: 'FABRIC & TOTE ART',
+      badge: 'TOTE BAG ART',
       badgeColor: '#C2622D',
       medium: 'Canvas Totes, Fabric Paints, Sponge Stamps & Fine Liner Brushes',
       highlights: [
@@ -171,12 +171,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-christmas-party-01',
-      title: 'Festive Christmas Art Party & Santa Studio Celebration',
-      category: 'Festive Parties',
+      title: 'Christmas Parties',
+      category: 'Christmas Parties',
       date: 'Completed • Dec Holiday Batch',
       venue: 'Richa\'s Art Studio, Mysore',
       image: '/assets/workshops/christmas_party_workshop.jpg',
-      badge: 'HOLIDAY PARTY',
+      badge: 'CHRISTMAS PARTIES',
       badgeColor: '#D3315B',
       medium: 'Holiday Ornament Crafts, Custom Gift Bag Decorating & Christmas Treats',
       highlights: [
@@ -189,12 +189,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-knife-autumn-01',
-      title: 'Golden Autumn Forest Palette Knife Workshop',
+      title: 'Knife Painting',
       category: 'Knife Painting',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
       image: '/assets/workshops/knife_painting_autumn_workshop.jpg',
-      badge: 'PALETTE KNIFE',
+      badge: 'KNIFE PAINTING',
       badgeColor: '#C2622D',
       medium: 'Heavy Body Acrylics, Sculptural Palette Knives & Canvas Board',
       highlights: [
@@ -207,7 +207,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     },
     {
       id: 'past-canvas-sunflower-01',
-      title: 'Golden Sunflower Field Sunset Canvas Masterclass',
+      title: 'Canvas Painting',
       category: 'Canvas Painting',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
@@ -222,82 +222,24 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       ],
       quote: '“As a senior beginner, Richa made canvas painting so encouraging. I am so proud of my golden sunflower field masterpiece!”',
       details: 'An uplifting canvas painting masterclass suitable for all ages. Participants painted a glowing golden sunset sky tapering down into a vibrant field of blooming sunflowers.'
-    },
-    {
-      id: 'past-001',
-      title: 'Watercolor Bleed & Gradient Masterclass',
-      category: 'Watercolor',
-      date: 'Completed • Dec 2025',
-      venue: 'Gokulam Studio, Mysore',
-      image: '/assets/workshops/watercolor_class.webp',
-      badge: 'WATERCOLOR',
-      badgeColor: '#3A6E70',
-      medium: 'Cold Press Watercolor Paper, Artist Pigments & Round Brushes',
-      highlights: [
-        'Wet-on-wet water flow dynamics',
-        'Color blending & gradient washes',
-        'Botanical watercolor techniques'
-      ],
-      quote: '“Learning color flow from Richa opened a whole new creative world for me!”',
-      details: 'A soothing masterclass in fluid watercolor dynamics. Students explored color pigment dispersion, wet-on-wet paper control, and creating layered botanical illustrations.'
-    },
-    {
-      id: 'past-002',
-      title: 'Heavy Textured Canvas & Palette Knife Workshop',
-      category: 'Knife Painting',
-      date: 'Completed • Nov 2025',
-      venue: 'Gokulam Studio, Mysore',
-      image: '/assets/workshops/acrylic_texture.webp',
-      badge: 'TEXTURE ART',
-      badgeColor: '#C2622D',
-      medium: 'Impasto Paste, Palette Knives & Metallic Leafing',
-      highlights: [
-        'Impasto Modeling Paste application',
-        'Sculptural palette knife sculpting',
-        '3D gold leafing accents'
-      ],
-      quote: '“Deeply therapeutic session. Loved taking home my textured canvas!”',
-      details: 'Participants crafted abstract textural landscapes and floral compositions using professional palette knives and heavy impasto media.'
-    },
-    {
-      id: 'past-003',
-      title: 'Charcoal Sketching & Value Contrast Workshop',
-      category: 'Charcoal Art',
-      date: 'Completed • Oct 2025',
-      venue: 'Online Global Session',
-      image: '/assets/workshops/charcoal_sketching.webp',
-      badge: 'CHARCOAL',
-      badgeColor: '#2B2B2B',
-      medium: 'Willow Charcoal, Compressed Graphite & Kneaded Erasers',
-      highlights: [
-        'Willow charcoal smudging techniques',
-        'Chiaroscuro light & shadow values',
-        'Portrait shading principles'
-      ],
-      quote: '“The online interaction felt just like being in the room with Richa.”',
-      details: 'A virtual masterclass focusing on value contrast, light source rendering, and expressive smudging methods using charcoal sticks and blenders.'
-    },
-    {
-      id: 'past-004',
-      title: 'Traditional Indian Art & Motif Masterclass',
-      category: 'Charcoal Art',
-      date: 'Completed • Sep 2025',
-      venue: 'Gokulam Studio, Mysore',
-      image: '/assets/tutorials/watercolor_bleed.webp',
-      badge: 'HERITAGE',
-      badgeColor: '#D9A441',
-      medium: 'Poster Colors, Gold Foil & Fine Detail Liners',
-      highlights: [
-        'Intricate Indian folk motifs',
-        'Tanjore gold leafing intro',
-        'Classical border ornamentation'
-      ],
-      quote: '“Richa respects traditional techniques while making them accessible.”',
-      details: 'Masterclass celebrating traditional heritage motifs, fine symmetry, gold foil ornamentation, and classic folk motifs.'
     }
   ];
 
-  const categories = ['All', 'Sculpture Art', 'Texture Art', 'Knife Painting', 'Canvas Painting', 'Fabric & Tote Art', 'Gold Foil Art', 'Doodle Art', 'Air Dry Clay', 'Acrylic Portrait', 'Charcoal Art', 'Festive Parties', 'Watercolor'];
+  const categories = [
+    'All',
+    'Sculpture Art',
+    'Texture Art',
+    'Acrylic Portrait',
+    'Charcoal Art',
+    'Gold Foil Art',
+    'Doodle Art on Books',
+    'Air Dry Clay Session',
+    'Tote Bag Painting',
+    'Tote Bag Art',
+    'Christmas Parties',
+    'Knife Painting',
+    'Canvas Painting'
+  ];
 
   const filteredWorkshops = selectedCategory === 'All'
     ? pastWorkshops
