@@ -44,22 +44,22 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'An immersive workshop on heavy-body texture canvas art. Participants mastered palette knife impasto techniques to construct majestic peacocks set against vibrant floral gardens and rich gold highlights.'
     },
     {
-      id: 'past-acrylic-portrait-01',
-      title: 'Acrylic Portrait',
-      category: 'Acrylic Portrait',
+      id: 'past-knife-autumn-01',
+      title: 'Knife Painting',
+      category: 'Knife Painting',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
       image: '/assets/workshops/acrylic_portrait_workshop.jpg',
-      badge: 'ACRYLIC PORTRAIT',
-      badgeColor: '#D9A441',
-      medium: 'Acrylic Paints on Framed Canvas, Fine Detail Liners & Gold Leafing',
+      badge: 'KNIFE PAINTING',
+      badgeColor: '#C2622D',
+      medium: 'Heavy Body Acrylics, Sculptural Palette Knives & Canvas Board',
       highlights: [
-        'Facial proportions, skin tone layering & feature drawing',
-        'Traditional drapery shading & spiritual icon ornamentations',
-        'Framing guidelines & long-lasting acrylic varnish coating'
+        'Impasto palette knife stroke control & thick paint application',
+        'Vibrant autumn tree canopy layering & golden forest pathway',
+        'Depth & perspective creation with expressive impasto strokes'
       ],
-      quote: '“Painting this traditional Guru portrait was a spiritual and deeply enriching journey. Richa’s guidance on facial symmetry was remarkable.”',
-      details: 'Participants learned step-by-step acrylic portraiture techniques, focusing on expressive facial realism, traditional drapery, skin tone blending, and adding golden accents to framed devotional portraits.'
+      quote: '“Creating the golden autumn forest using palette knives was pure joy! The texture and warm glowing colors turned out amazing.”',
+      details: 'Masterclass on palette knife impasto painting. Students mastered applying thick, textured strokes to create an autumnal forest pathway drenched in golden yellow and warm terracotta hues.'
     },
     {
       id: 'past-canvas-art-01',
@@ -188,22 +188,22 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Masterclass on white-on-black charcoal drawing. Students explored reverse value shading, negative space composition, and intricate fur rendering to paint realistic wildlife portraits.'
     },
     {
-      id: 'past-knife-autumn-01',
-      title: 'Knife Painting',
-      category: 'Knife Painting',
+      id: 'past-acrylic-portrait-01',
+      title: 'Acrylic Portrait',
+      category: 'Acrylic Portrait',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
       image: '/assets/workshops/knife_painting_autumn_workshop.jpg',
-      badge: 'KNIFE PAINTING',
-      badgeColor: '#C2622D',
-      medium: 'Heavy Body Acrylics, Sculptural Palette Knives & Canvas Board',
+      badge: 'ACRYLIC PORTRAIT',
+      badgeColor: '#D9A441',
+      medium: 'Acrylic Paints on Framed Canvas, Fine Detail Liners & Gold Leafing',
       highlights: [
-        'Impasto palette knife stroke control & thick paint application',
-        'Vibrant autumn tree canopy layering & golden forest pathway',
-        'Depth & perspective creation with expressive impasto strokes'
+        'Facial proportions, skin tone layering & feature drawing',
+        'Traditional drapery shading & spiritual icon ornamentations',
+        'Framing guidelines & long-lasting acrylic varnish coating'
       ],
-      quote: '“Creating the golden autumn forest using palette knives was pure joy! The texture and warm glowing colors turned out amazing.”',
-      details: 'Masterclass on palette knife impasto painting. Students mastered applying thick, textured strokes to create an autumnal forest pathway drenched in golden yellow and warm terracotta hues.'
+      quote: '“Painting this traditional Guru portrait was a spiritual and deeply enriching journey. Richa’s guidance on facial symmetry was remarkable.”',
+      details: 'Participants learned step-by-step acrylic portraiture techniques, focusing on expressive facial realism, traditional drapery, skin tone blending, and adding golden accents to framed devotional portraits.'
     },
     {
       id: 'past-christmas-party-01',
