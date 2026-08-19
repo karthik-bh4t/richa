@@ -44,24 +44,6 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'An immersive workshop on heavy-body texture canvas art. Participants mastered palette knife impasto techniques to construct majestic peacocks set against vibrant floral gardens and rich gold highlights.'
     },
     {
-      id: 'past-knife-01',
-      title: 'Knife Painting',
-      category: 'Knife Painting',
-      date: 'Completed • Recent Batch',
-      venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/knife_painting_workshop.jpg',
-      badge: 'KNIFE PAINTING',
-      badgeColor: '#C2622D',
-      medium: 'Heavy Body Acrylics, Sculptural Palette Knives & Canvas Board',
-      highlights: [
-        'Impasto palette knife stroke control & thick paint application',
-        'Vibrant autumn tree canopy layering & golden forest pathway',
-        'Depth & perspective creation with expressive impasto strokes'
-      ],
-      quote: '“Creating the golden autumn forest using palette knives was pure joy! The texture and warm glowing colors turned out amazing.”',
-      details: 'Masterclass on palette knife impasto painting. Students mastered applying thick, textured strokes to create an autumnal forest pathway drenched in golden yellow and warm terracotta hues.'
-    },
-    {
       id: 'past-acrylic-portrait-01',
       title: 'Acrylic Portrait',
       category: 'Acrylic Portrait',
@@ -80,22 +62,58 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Participants learned step-by-step acrylic portraiture techniques, focusing on expressive facial realism, traditional drapery, skin tone blending, and adding golden accents to framed devotional portraits.'
     },
     {
-      id: 'past-charcoal-01',
-      title: 'Charcoal Art',
-      category: 'Charcoal Art',
+      id: 'past-canvas-art-01',
+      title: 'Canvas Art',
+      category: 'Canvas Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/charcoal_art_workshop.jpg',
-      badge: 'CHARCOAL ART',
-      badgeColor: '#2B2B2B',
-      medium: 'White Charcoal Pencil & Compressed Charcoal on Black Toned Paper',
+      image: '/assets/workshops/charcoal_lion_art_workshop.jpg',
+      badge: 'CANVAS ART',
+      badgeColor: '#3A6E70',
+      medium: 'Artist Acrylics, Spiral Sketchbook / Stretched Canvas, Filbert Brushes',
       highlights: [
-        'Negative space rendering & white-on-black charcoal contrast',
-        'Realistic wildlife fur texturing & mane stroke control',
-        'Intense eye highlights & chiaroscuro value depth'
+        'Sunset horizon gradient wash & warm golden glow blending',
+        'Layered sunflower field texturing & petal detail painting',
+        'Color contrast & expressive botanical realism'
       ],
-      quote: '“Capturing the lion’s gaze on black paper using white charcoal was an incredible experience. Learned how to bring fur textures to life!”',
-      details: 'Masterclass on white-on-black charcoal drawing. Students explored reverse value shading, negative space composition, and intricate fur rendering to paint realistic wildlife portraits.'
+      quote: '“As a senior beginner, Richa made canvas painting so encouraging. I am so proud of my golden sunflower field masterpiece!”',
+      details: 'An uplifting canvas painting masterclass suitable for all ages. Participants painted a glowing golden sunset sky tapering down into a vibrant field of blooming sunflowers.'
+    },
+    {
+      id: 'past-tote-minions-01',
+      title: 'Tote Bag Painting',
+      category: 'Tote Bag Painting',
+      date: 'Completed • Recent Batch',
+      venue: 'Richa\'s Art Studio, Outdoor Garden Mysore',
+      image: '/assets/workshops/gold_foil_art_workshop.jpg',
+      badge: 'TOTE BAG PAINTING',
+      badgeColor: '#D9A441',
+      medium: 'Eco-Friendly Jute & Cotton Canvas Tote Bags, Fabric Acrylic Paints & Heat Setting',
+      highlights: [
+        'Fabric priming & stencil block outline transferring',
+        'Vibrant Minion character painting & color blending',
+        'Durable heat-setting for washable, long-lasting tote bags'
+      ],
+      quote: '“Our outdoor Minions tote bag session under the jackfruit tree was an incredible festive celebration! Every kid created their own custom wearable art bag.”',
+      details: 'A vibrant outdoor fabric painting session for kids and families. Participants learned fabric painting techniques on eco-friendly jute tote bags, painting iconic Minion designs complete with heat-set sealing.'
+    },
+    {
+      id: 'past-tote-butterfly-01',
+      title: 'Tote Bag Art',
+      category: 'Tote Bag Art',
+      date: 'Completed • Recent Batch',
+      venue: 'Richa\'s Art Studio, Mysore',
+      image: '/assets/workshops/doodle_art_books_workshop.jpg',
+      badge: 'TOTE BAG ART',
+      badgeColor: '#C2622D',
+      medium: 'Canvas Totes, Fabric Paints, Sponge Stamps & Fine Liner Brushes',
+      highlights: [
+        'Symmetrical butterfly wing outline techniques',
+        'Fabric gradient blending & floral decorative borders',
+        'Custom name lettering & eco-bag finishing'
+      ],
+      quote: '“Painting custom butterfly totes with my friends was so rewarding. Wearable art is the best takeaway!”',
+      details: 'Hands-on fabric art workshop where participants designed custom butterfly eco totes using textile acrylics, gradient wing blending, and decorative border stamping.'
     },
     {
       id: 'past-gold-foil-01',
@@ -103,7 +121,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       category: 'Gold Foil Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/gold_foil_art_workshop.jpg',
+      image: '/assets/workshops/air_dry_clay_workshop.jpg',
       badge: 'GOLD FOIL ART',
       badgeColor: '#D9A441',
       medium: '24K Gold Leaf Sheets, Gilding Adhesive, Oil/Acrylic on Circular Canvas',
@@ -121,7 +139,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       category: 'Doodle Art on Books',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/doodle_art_books_workshop.jpg',
+      image: '/assets/workshops/tote_bag_minions_workshop.jpg',
       badge: 'DOODLE ART ON BOOKS',
       badgeColor: '#D3315B',
       medium: 'Fine Tip Graphic Liners, Acrylic Markers & Custom Wooden Book Boards',
@@ -139,7 +157,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       category: 'Air Dry Clay Session',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/air_dry_clay_workshop.jpg',
+      image: '/assets/workshops/tote_bag_butterflies_workshop.jpg',
       badge: 'AIR DRY CLAY SESSION',
       badgeColor: '#3A6E70',
       medium: 'Lightweight Air Dry Clay, Sculpting Tools, Floral Molds & Pastels',
@@ -152,66 +170,48 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Hands-on clay modeling session. Participants sculpted colorful flowers, succulents, and decorative borders out of air-dry clay to embellish vanity mirrors and photo frames, complete with custom presentation boxes.'
     },
     {
-      id: 'past-canvas-art-01',
-      title: 'Canvas Art',
-      category: 'Canvas Art',
+      id: 'past-charcoal-lion-01',
+      title: 'Charcoal Art',
+      category: 'Charcoal Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/canvas_art_workshop.jpg',
-      badge: 'CANVAS ART',
-      badgeColor: '#3A6E70',
-      medium: 'Artist Acrylics, Spiral Sketchbook / Stretched Canvas, Filbert Brushes',
+      image: '/assets/workshops/canvas_sunflower_workshop.jpg',
+      badge: 'CHARCOAL ART',
+      badgeColor: '#2B2B2B',
+      medium: 'White Charcoal Pencil & Compressed Charcoal on Black Toned Paper',
       highlights: [
-        'Sunset horizon gradient wash & warm golden glow blending',
-        'Layered sunflower field texturing & petal detail painting',
-        'Color contrast & expressive botanical realism'
+        'Negative space rendering & white-on-black charcoal contrast',
+        'Realistic wildlife fur texturing & mane stroke control',
+        'Intense eye highlights & chiaroscuro value depth'
       ],
-      quote: '“As a senior beginner, Richa made canvas painting so encouraging. I am so proud of my golden sunflower field masterpiece!”',
-      details: 'An uplifting canvas painting masterclass suitable for all ages. Participants painted a glowing golden sunset sky tapering down into a vibrant field of blooming sunflowers.'
+      quote: '“Capturing the lion’s gaze on black paper using white charcoal was an incredible experience. Learned how to bring fur textures to life!”',
+      details: 'Masterclass on white-on-black charcoal drawing. Students explored reverse value shading, negative space composition, and intricate fur rendering to paint realistic wildlife portraits.'
     },
     {
-      id: 'past-tote-painting-01',
-      title: 'Tote Bag Painting',
-      category: 'Tote Bag Painting',
-      date: 'Completed • Recent Batch',
-      venue: 'Richa\'s Art Studio, Outdoor Garden Mysore',
-      image: '/assets/workshops/tote_bag_painting_workshop.jpg',
-      badge: 'TOTE BAG PAINTING',
-      badgeColor: '#D9A441',
-      medium: 'Eco-Friendly Jute & Cotton Canvas Tote Bags, Fabric Acrylic Paints & Heat Setting',
-      highlights: [
-        'Fabric priming & stencil block outline transferring',
-        'Vibrant Minion character painting & color blending',
-        'Durable heat-setting for washable, long-lasting tote bags'
-      ],
-      quote: '“Our outdoor Minions tote bag session under the jackfruit tree was an incredible festive celebration! Every kid created their own custom wearable art bag.”',
-      details: 'A vibrant outdoor fabric painting session for kids and families. Participants learned fabric painting techniques on eco-friendly jute tote bags, painting iconic Minion designs complete with heat-set sealing.'
-    },
-    {
-      id: 'past-tote-art-01',
-      title: 'Tote Bag Art',
-      category: 'Tote Bag Art',
+      id: 'past-knife-autumn-01',
+      title: 'Knife Painting',
+      category: 'Knife Painting',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/tote_bag_art_workshop.jpg',
-      badge: 'TOTE BAG ART',
+      image: '/assets/workshops/knife_painting_autumn_workshop.jpg',
+      badge: 'KNIFE PAINTING',
       badgeColor: '#C2622D',
-      medium: 'Canvas Totes, Fabric Paints, Sponge Stamps & Fine Liner Brushes',
+      medium: 'Heavy Body Acrylics, Sculptural Palette Knives & Canvas Board',
       highlights: [
-        'Symmetrical butterfly wing outline techniques',
-        'Fabric gradient blending & floral decorative borders',
-        'Custom name lettering & eco-bag finishing'
+        'Impasto palette knife stroke control & thick paint application',
+        'Vibrant autumn tree canopy layering & golden forest pathway',
+        'Depth & perspective creation with expressive impasto strokes'
       ],
-      quote: '“Painting custom butterfly totes with my friends was so rewarding. Wearable art is the best takeaway!”',
-      details: 'Hands-on fabric art workshop where participants designed custom butterfly eco totes using textile acrylics, gradient wing blending, and decorative border stamping.'
+      quote: '“Creating the golden autumn forest using palette knives was pure joy! The texture and warm glowing colors turned out amazing.”',
+      details: 'Masterclass on palette knife impasto painting. Students mastered applying thick, textured strokes to create an autumnal forest pathway drenched in golden yellow and warm terracotta hues.'
     },
     {
-      id: 'past-christmas-01',
+      id: 'past-christmas-party-01',
       title: 'Christmas Parties',
       category: 'Christmas Parties',
       date: 'Completed • Dec Holiday Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/christmas_parties_workshop.jpg',
+      image: '/assets/workshops/christmas_party_workshop.jpg',
       badge: 'CHRISTMAS PARTIES',
       badgeColor: '#D3315B',
       medium: 'Holiday Ornament Crafts, Custom Gift Bag Decorating & Christmas Treats',
@@ -230,15 +230,15 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     'Sculpture Art',
     'Texture Art',
     'Acrylic Portrait',
-    'Charcoal Art',
-    'Gold Foil Art',
-    'Doodle Art on Books',
-    'Air Dry Clay Session',
     'Canvas Art',
     'Tote Bag Painting',
     'Tote Bag Art',
-    'Christmas Parties',
-    'Knife Painting'
+    'Gold Foil Art',
+    'Doodle Art on Books',
+    'Air Dry Clay Session',
+    'Charcoal Art',
+    'Knife Painting',
+    'Christmas Parties'
   ];
 
   const filteredWorkshops = selectedCategory === 'All'
