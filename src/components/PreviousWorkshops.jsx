@@ -44,6 +44,24 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'An immersive workshop on heavy-body texture canvas art. Participants mastered palette knife impasto techniques to construct majestic peacocks set against vibrant floral gardens and rich gold highlights.'
     },
     {
+      id: 'past-knife-01',
+      title: 'Knife Painting',
+      category: 'Knife Painting',
+      date: 'Completed • Recent Batch',
+      venue: 'Richa\'s Art Studio, Mysore',
+      image: '/assets/workshops/knife_painting_workshop.jpg',
+      badge: 'KNIFE PAINTING',
+      badgeColor: '#C2622D',
+      medium: 'Heavy Body Acrylics, Sculptural Palette Knives & Canvas Board',
+      highlights: [
+        'Impasto palette knife stroke control & thick paint application',
+        'Vibrant autumn tree canopy layering & golden forest pathway',
+        'Depth & perspective creation with expressive impasto strokes'
+      ],
+      quote: '“Creating the golden autumn forest using palette knives was pure joy! The texture and warm glowing colors turned out amazing.”',
+      details: 'Masterclass on palette knife impasto painting. Students mastered applying thick, textured strokes to create an autumnal forest pathway drenched in golden yellow and warm terracotta hues.'
+    },
+    {
       id: 'past-acrylic-portrait-01',
       title: 'Acrylic Portrait',
       category: 'Acrylic Portrait',
@@ -204,24 +222,6 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       ],
       quote: '“The Christmas Art Party was magical! The kids loved painting gift bags and meeting Santa Claus at Richa’s studio.”',
       details: 'A joyous holiday art party celebrating Christmas. Children enjoyed ornament crafting, hand-decorating festive gift bags, photo sessions with Santa Claus, and holiday treats.'
-    },
-    {
-      id: 'past-knife-01',
-      title: 'Knife Painting',
-      category: 'Knife Painting',
-      date: 'Completed • Recent Batch',
-      venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/knife_painting_workshop.jpg',
-      badge: 'KNIFE PAINTING',
-      badgeColor: '#C2622D',
-      medium: 'Heavy Body Acrylics, Sculptural Palette Knives & Canvas Board',
-      highlights: [
-        'Impasto palette knife stroke control & thick paint application',
-        'Vibrant autumn tree canopy layering & golden forest pathway',
-        'Depth & perspective creation with expressive impasto strokes'
-      ],
-      quote: '“Creating the golden autumn forest using palette knives was pure joy! The texture and warm glowing colors turned out amazing.”',
-      details: 'Masterclass on palette knife impasto painting. Students mastered applying thick, textured strokes to create an autumnal forest pathway drenched in golden yellow and warm terracotta hues.'
     }
   ];
 
