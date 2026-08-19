@@ -62,12 +62,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Participants learned step-by-step acrylic portraiture techniques, focusing on expressive facial realism, traditional drapery, skin tone blending, and adding golden accents to framed devotional portraits.'
     },
     {
-      id: 'past-charcoal-lion-01',
+      id: 'past-charcoal-01',
       title: 'Charcoal Art',
       category: 'Charcoal Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/charcoal_lion_art_workshop.jpg',
+      image: '/assets/workshops/charcoal_art_workshop.jpg',
       badge: 'CHARCOAL ART',
       badgeColor: '#2B2B2B',
       medium: 'White Charcoal Pencil & Compressed Charcoal on Black Toned Paper',
@@ -134,12 +134,30 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Hands-on clay modeling session. Participants sculpted colorful flowers, succulents, and decorative borders out of air-dry clay to embellish vanity mirrors and photo frames, complete with custom presentation boxes.'
     },
     {
-      id: 'past-tote-minions-01',
+      id: 'past-canvas-art-01',
+      title: 'Canvas Art',
+      category: 'Canvas Art',
+      date: 'Completed • Recent Batch',
+      venue: 'Richa\'s Art Studio, Mysore',
+      image: '/assets/workshops/canvas_art_workshop.jpg',
+      badge: 'CANVAS ART',
+      badgeColor: '#3A6E70',
+      medium: 'Artist Acrylics, Spiral Sketchbook / Stretched Canvas, Filbert Brushes',
+      highlights: [
+        'Sunset horizon gradient wash & warm golden glow blending',
+        'Layered sunflower field texturing & petal detail painting',
+        'Color contrast & expressive botanical realism'
+      ],
+      quote: '“As a senior beginner, Richa made canvas painting so encouraging. I am so proud of my golden sunflower field masterpiece!”',
+      details: 'An uplifting canvas painting masterclass suitable for all ages. Participants painted a glowing golden sunset sky tapering down into a vibrant field of blooming sunflowers.'
+    },
+    {
+      id: 'past-tote-painting-01',
       title: 'Tote Bag Painting',
       category: 'Tote Bag Painting',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Outdoor Garden Mysore',
-      image: '/assets/workshops/tote_bag_minions_workshop.jpg',
+      image: '/assets/workshops/tote_bag_painting_workshop.jpg',
       badge: 'TOTE BAG PAINTING',
       badgeColor: '#D9A441',
       medium: 'Eco-Friendly Jute & Cotton Canvas Tote Bags, Fabric Acrylic Paints & Heat Setting',
@@ -152,12 +170,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'A vibrant outdoor fabric painting session for kids and families. Participants learned fabric painting techniques on eco-friendly jute tote bags, painting iconic Minion designs complete with heat-set sealing.'
     },
     {
-      id: 'past-tote-butterfly-01',
+      id: 'past-tote-art-01',
       title: 'Tote Bag Art',
       category: 'Tote Bag Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/tote_bag_butterflies_workshop.jpg',
+      image: '/assets/workshops/tote_bag_art_workshop.jpg',
       badge: 'TOTE BAG ART',
       badgeColor: '#C2622D',
       medium: 'Canvas Totes, Fabric Paints, Sponge Stamps & Fine Liner Brushes',
@@ -170,12 +188,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Hands-on fabric art workshop where participants designed custom butterfly eco totes using textile acrylics, gradient wing blending, and decorative border stamping.'
     },
     {
-      id: 'past-christmas-party-01',
+      id: 'past-christmas-01',
       title: 'Christmas Parties',
       category: 'Christmas Parties',
       date: 'Completed • Dec Holiday Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/christmas_party_workshop.jpg',
+      image: '/assets/workshops/christmas_parties_workshop.jpg',
       badge: 'CHRISTMAS PARTIES',
       badgeColor: '#D3315B',
       medium: 'Holiday Ornament Crafts, Custom Gift Bag Decorating & Christmas Treats',
@@ -188,12 +206,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'A joyous holiday art party celebrating Christmas. Children enjoyed ornament crafting, hand-decorating festive gift bags, photo sessions with Santa Claus, and holiday treats.'
     },
     {
-      id: 'past-knife-autumn-01',
+      id: 'past-knife-01',
       title: 'Knife Painting',
       category: 'Knife Painting',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/knife_painting_autumn_workshop.jpg',
+      image: '/assets/workshops/knife_painting_workshop.jpg',
       badge: 'KNIFE PAINTING',
       badgeColor: '#C2622D',
       medium: 'Heavy Body Acrylics, Sculptural Palette Knives & Canvas Board',
@@ -204,24 +222,6 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       ],
       quote: '“Creating the golden autumn forest using palette knives was pure joy! The texture and warm glowing colors turned out amazing.”',
       details: 'Masterclass on palette knife impasto painting. Students mastered applying thick, textured strokes to create an autumnal forest pathway drenched in golden yellow and warm terracotta hues.'
-    },
-    {
-      id: 'past-canvas-sunflower-01',
-      title: 'Canvas Painting',
-      category: 'Canvas Painting',
-      date: 'Completed • Recent Batch',
-      venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/canvas_sunflower_workshop.jpg',
-      badge: 'CANVAS PAINTING',
-      badgeColor: '#3A6E70',
-      medium: 'Artist Acrylics, Spiral Sketchbook / Stretched Canvas, Filbert Brushes',
-      highlights: [
-        'Sunset horizon gradient wash & warm golden glow blending',
-        'Layered sunflower field texturing & petal detail painting',
-        'Color contrast & expressive botanical realism'
-      ],
-      quote: '“As a senior beginner, Richa made canvas painting so encouraging. I am so proud of my golden sunflower field masterpiece!”',
-      details: 'An uplifting canvas painting masterclass suitable for all ages. Participants painted a glowing golden sunset sky tapering down into a vibrant field of blooming sunflowers.'
     }
   ];
 
@@ -234,11 +234,11 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     'Gold Foil Art',
     'Doodle Art on Books',
     'Air Dry Clay Session',
+    'Canvas Art',
     'Tote Bag Painting',
     'Tote Bag Art',
     'Christmas Parties',
-    'Knife Painting',
-    'Canvas Painting'
+    'Knife Painting'
   ];
 
   const filteredWorkshops = selectedCategory === 'All'
