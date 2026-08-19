@@ -170,22 +170,22 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Hands-on clay modeling session. Participants sculpted colorful flowers, succulents, and decorative borders out of air-dry clay to embellish vanity mirrors and photo frames, complete with custom presentation boxes.'
     },
     {
-      id: 'past-charcoal-lion-01',
-      title: 'Charcoal Art',
-      category: 'Charcoal Art',
-      date: 'Completed • Recent Batch',
+      id: 'past-christmas-party-01',
+      title: 'Christmas Parties',
+      category: 'Christmas Parties',
+      date: 'Completed • Dec Holiday Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/canvas_sunflower_workshop.jpg',
-      badge: 'CHARCOAL ART',
-      badgeColor: '#2B2B2B',
-      medium: 'White Charcoal Pencil & Compressed Charcoal on Black Toned Paper',
+      image: '/assets/workshops/christmas_party_workshop.jpg',
+      badge: 'CHRISTMAS PARTIES',
+      badgeColor: '#D3315B',
+      medium: 'Holiday Ornament Crafts, Custom Gift Bag Decorating & Christmas Treats',
       highlights: [
-        'Negative space rendering & white-on-black charcoal contrast',
-        'Realistic wildlife fur texturing & mane stroke control',
-        'Intense eye highlights & chiaroscuro value depth'
+        'Santa Claus meet & greet with festive holiday music',
+        'Hand-decorated Christmas gift bags & ornament painting',
+        'Holiday goodies, photo booth & festive art activities'
       ],
-      quote: '“Capturing the lion’s gaze on black paper using white charcoal was an incredible experience. Learned how to bring fur textures to life!”',
-      details: 'Masterclass on white-on-black charcoal drawing. Students explored reverse value shading, negative space composition, and intricate fur rendering to paint realistic wildlife portraits.'
+      quote: '“The Christmas Art Party was magical! The kids loved painting gift bags and meeting Santa Claus at Richa’s studio.”',
+      details: 'A joyous holiday art party celebrating Christmas. Children enjoyed ornament crafting, hand-decorating festive gift bags, photo sessions with Santa Claus, and holiday treats.'
     },
     {
       id: 'past-acrylic-portrait-01',
@@ -206,22 +206,22 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Participants learned step-by-step acrylic portraiture techniques, focusing on expressive facial realism, traditional drapery, skin tone blending, and adding golden accents to framed devotional portraits.'
     },
     {
-      id: 'past-christmas-party-01',
-      title: 'Christmas Parties',
-      category: 'Christmas Parties',
-      date: 'Completed • Dec Holiday Batch',
+      id: 'past-charcoal-lion-01',
+      title: 'Charcoal Art',
+      category: 'Charcoal Art',
+      date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/christmas_party_workshop.jpg',
-      badge: 'CHRISTMAS PARTIES',
-      badgeColor: '#D3315B',
-      medium: 'Holiday Ornament Crafts, Custom Gift Bag Decorating & Christmas Treats',
+      image: '/assets/workshops/canvas_sunflower_workshop.jpg',
+      badge: 'CHARCOAL ART',
+      badgeColor: '#2B2B2B',
+      medium: 'White Charcoal Pencil & Compressed Charcoal on Black Toned Paper',
       highlights: [
-        'Santa Claus meet & greet with festive holiday music',
-        'Hand-decorated Christmas gift bags & ornament painting',
-        'Holiday goodies, photo booth & festive art activities'
+        'Negative space rendering & white-on-black charcoal contrast',
+        'Realistic wildlife fur texturing & mane stroke control',
+        'Intense eye highlights & chiaroscuro value depth'
       ],
-      quote: '“The Christmas Art Party was magical! The kids loved painting gift bags and meeting Santa Claus at Richa’s studio.”',
-      details: 'A joyous holiday art party celebrating Christmas. Children enjoyed ornament crafting, hand-decorating festive gift bags, photo sessions with Santa Claus, and holiday treats.'
+      quote: '“Capturing the lion’s gaze on black paper using white charcoal was an incredible experience. Learned how to bring fur textures to life!”',
+      details: 'Masterclass on white-on-black charcoal drawing. Students explored reverse value shading, negative space composition, and intricate fur rendering to paint realistic wildlife portraits.'
     }
   ];
 
@@ -229,16 +229,16 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
     'All',
     'Sculpture Art',
     'Texture Art',
-    'Acrylic Portrait',
+    'Knife Painting',
     'Canvas Art',
     'Tote Bag Painting',
     'Tote Bag Art',
     'Gold Foil Art',
     'Doodle Art on Books',
     'Air Dry Clay Session',
-    'Charcoal Art',
-    'Knife Painting',
-    'Christmas Parties'
+    'Christmas Parties',
+    'Acrylic Portrait',
+    'Charcoal Art'
   ];
 
   const filteredWorkshops = selectedCategory === 'All'
