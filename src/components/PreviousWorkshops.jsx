@@ -116,66 +116,12 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       details: 'Hands-on fabric art workshop where participants designed custom butterfly eco totes using textile acrylics, gradient wing blending, and decorative border stamping.'
     },
     {
-      id: 'past-gold-foil-01',
-      title: 'Gold Foil Art',
-      category: 'Gold Foil Art',
-      date: 'Completed • Recent Batch',
-      venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/air_dry_clay_workshop.jpg',
-      badge: 'GOLD FOIL ART',
-      badgeColor: '#D9A441',
-      medium: '24K Gold Leaf Sheets, Gilding Adhesive, Oil/Acrylic on Circular Canvas',
-      highlights: [
-        'Circular tondo canvas layout & golden halo gilding',
-        'Gilding size adhesive application & burnishing methods',
-        'Botanical floral center rendering with rich oil/acrylic glazes'
-      ],
-      quote: '“Gilding real gold leaf onto a circular canvas was breathtaking. The golden halo effect under studio light is stunning!”',
-      details: 'A luxury fine art workshop in gilding and gold leafing. Participants mastered applying delicate gold foil sheets to circular tondo canvases, creating radiant metallic backgrounds behind hand-painted botanical blossoms.'
-    },
-    {
-      id: 'past-doodle-books-01',
-      title: 'Doodle Art on Books',
-      category: 'Doodle Art on Books',
-      date: 'Completed • Recent Batch',
-      venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/tote_bag_minions_workshop.jpg',
-      badge: 'DOODLE ART ON BOOKS',
-      badgeColor: '#D3315B',
-      medium: 'Fine Tip Graphic Liners, Acrylic Markers & Custom Wooden Book Boards',
-      highlights: [
-        'Personalized block typography & custom name lettering',
-        'Intricate botanical, pattern & kawaii character doodling',
-        'Vibrant color fill shading & protective book coat sealing'
-      ],
-      quote: '“Our kids loved creating their personalized name doodle book covers! It sparked so much imagination and joy.”',
-      details: 'Fun and engaging workshop for kids and beginners on custom doodle art. Participants designed personalized name boards and book covers filled with intricate doodles, whimsical patterns, and vibrant marker gradients.'
-    },
-    {
-      id: 'past-air-dry-clay-01',
-      title: 'Air Dry Clay Session',
-      category: 'Air Dry Clay Session',
-      date: 'Completed • Recent Batch',
-      venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/tote_bag_butterflies_workshop.jpg',
-      badge: 'AIR DRY CLAY SESSION',
-      badgeColor: '#3A6E70',
-      medium: 'Lightweight Air Dry Clay, Sculpting Tools, Floral Molds & Pastels',
-      highlights: [
-        'Air-dry clay conditioning, molding & flower petal shaping',
-        'Decorative frame & mirror border clay ornamentation',
-        'Pastel blush shading, gloss varnishing & gift packaging'
-      ],
-      quote: '“Sculpting floral frames out of air-dry clay was so tactile and fun! Everyone brought home their custom clay mirror boxed artwork.”',
-      details: 'Hands-on clay modeling session. Participants sculpted colorful flowers, succulents, and decorative borders out of air-dry clay to embellish vanity mirrors and photo frames, complete with custom presentation boxes.'
-    },
-    {
       id: 'past-christmas-party-01',
       title: 'Christmas Parties',
       category: 'Christmas Parties',
       date: 'Completed • Dec Holiday Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/christmas_party_workshop.jpg',
+      image: '/assets/workshops/air_dry_clay_workshop.jpg',
       badge: 'CHRISTMAS PARTIES',
       badgeColor: '#D3315B',
       medium: 'Holiday Ornament Crafts, Custom Gift Bag Decorating & Christmas Treats',
@@ -193,7 +139,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       category: 'Acrylic Portrait',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/knife_painting_autumn_workshop.jpg',
+      image: '/assets/workshops/tote_bag_minions_workshop.jpg',
       badge: 'ACRYLIC PORTRAIT',
       badgeColor: '#D9A441',
       medium: 'Acrylic Paints on Framed Canvas, Fine Detail Liners & Gold Leafing',
@@ -211,7 +157,7 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       category: 'Charcoal Art',
       date: 'Completed • Recent Batch',
       venue: 'Richa\'s Art Studio, Mysore',
-      image: '/assets/workshops/canvas_sunflower_workshop.jpg',
+      image: '/assets/workshops/tote_bag_butterflies_workshop.jpg',
       badge: 'CHARCOAL ART',
       badgeColor: '#2B2B2B',
       medium: 'White Charcoal Pencil & Compressed Charcoal on Black Toned Paper',
@@ -222,6 +168,60 @@ export default function PreviousWorkshops({ settings, onNavigate }) {
       ],
       quote: '“Capturing the lion’s gaze on black paper using white charcoal was an incredible experience. Learned how to bring fur textures to life!”',
       details: 'Masterclass on white-on-black charcoal drawing. Students explored reverse value shading, negative space composition, and intricate fur rendering to paint realistic wildlife portraits.'
+    },
+    {
+      id: 'past-gold-foil-01',
+      title: 'Gold Foil Art',
+      category: 'Gold Foil Art',
+      date: 'Completed • Recent Batch',
+      venue: 'Richa\'s Art Studio, Mysore',
+      image: '/assets/workshops/christmas_party_workshop.jpg',
+      badge: 'GOLD FOIL ART',
+      badgeColor: '#D9A441',
+      medium: '24K Gold Leaf Sheets, Gilding Adhesive, Oil/Acrylic on Circular Canvas',
+      highlights: [
+        'Circular tondo canvas layout & golden halo gilding',
+        'Gilding size adhesive application & burnishing methods',
+        'Botanical floral center rendering with rich oil/acrylic glazes'
+      ],
+      quote: '“Gilding real gold leaf onto a circular canvas was breathtaking. The golden halo effect under studio light is stunning!”',
+      details: 'A luxury fine art workshop in gilding and gold leafing. Participants mastered applying delicate gold foil sheets to circular tondo canvases, creating radiant metallic backgrounds behind hand-painted botanical blossoms.'
+    },
+    {
+      id: 'past-doodle-books-01',
+      title: 'Doodle Art on Books',
+      category: 'Doodle Art on Books',
+      date: 'Completed • Recent Batch',
+      venue: 'Richa\'s Art Studio, Mysore',
+      image: '/assets/workshops/knife_painting_autumn_workshop.jpg',
+      badge: 'DOODLE ART ON BOOKS',
+      badgeColor: '#D3315B',
+      medium: 'Fine Tip Graphic Liners, Acrylic Markers & Custom Wooden Book Boards',
+      highlights: [
+        'Personalized block typography & custom name lettering',
+        'Intricate botanical, pattern & kawaii character doodling',
+        'Vibrant color fill shading & protective book coat sealing'
+      ],
+      quote: '“Our kids loved creating their personalized name doodle book covers! It sparked so much imagination and joy.”',
+      details: 'Fun and engaging workshop for kids and beginners on custom doodle art. Participants designed personalized name boards and book covers filled with intricate doodles, whimsical patterns, and vibrant marker gradients.'
+    },
+    {
+      id: 'past-air-dry-clay-01',
+      title: 'Air Dry Clay Session',
+      category: 'Air Dry Clay Session',
+      date: 'Completed • Recent Batch',
+      venue: 'Richa\'s Art Studio, Mysore',
+      image: '/assets/workshops/canvas_sunflower_workshop.jpg',
+      badge: 'AIR DRY CLAY SESSION',
+      badgeColor: '#3A6E70',
+      medium: 'Lightweight Air Dry Clay, Sculpting Tools, Floral Molds & Pastels',
+      highlights: [
+        'Air-dry clay conditioning, molding & flower petal shaping',
+        'Decorative frame & mirror border clay ornamentation',
+        'Pastel blush shading, gloss varnishing & gift packaging'
+      ],
+      quote: '“Sculpting floral frames out of air-dry clay was so tactile and fun! Everyone brought home their custom clay mirror boxed artwork.”',
+      details: 'Hands-on clay modeling session. Participants sculpted colorful flowers, succulents, and decorative borders out of air-dry clay to embellish vanity mirrors and photo frames, complete with custom presentation boxes.'
     }
   ];
 
